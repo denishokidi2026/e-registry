@@ -11,3 +11,100 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id        String     @id @default(uuid())
+  name      String
+  title     String
+  email     String?    @unique
+  contact   String?
+  role      Role       @default(USER)
+  senders   Sender[]
+  receivers Receiver[]
+  adressees Adressee[]
+}
+
+model Sender {
+  id            String         @id @default(uuid())
+  user          User           @relation(fields: [userId], references: [id])
+  userId        String
+  incomingMails IncomingMail[]
+  outgoingMails OutgoingMail[]
+}
+
+model Receiver {
+  id            String         @id @default(uuid())
+  fileNumber    String?
+  user          User           @relation(fields: [userId], references: [id])
+  userId        String
+  incomingMails IncomingMail[]
+  outgoingMails OutgoingMail[]
+}
+
+model Adressee {
+  id        String     @id @default(uuid())
+  user      User       @relation(fields: [userId], references: [id])
+  userId    String
+  documents Document[]
+}
+
+enum Role {
+  ADMIN
+  USER
+  SUPER_USER
+}
+
+model Document {
+  id                        String                   @id @default(uuid())
+  fileClassification        String
+  subject                   String
+  dateOnLetter              DateTime
+  dateReceived              DateTime                 @default(now())
+  originatingOrganization   OriginatingOrganization? @relation(fields: [originatingOrganizationId], references: [id])
+  adressee                  Adressee                 @relation(fields: [adresseeId], references: [id])
+  originatingOrganizationId String?
+  isuue                     String?
+  adresseeId                String
+  blackMinutings            BlackMinuting[]
+}
+
+model BlackMinuting {
+  id            String    @id @default(uuid())
+  date          DateTime
+  folio         Int
+  actionofficer String
+  actionTaken   String
+  passToofficer String
+  document      Document? @relation(fields: [documentId], references: [id])
+  documentId    String?
+}
+
+model OriginatingOrganization {
+  id           String  @id @default(uuid())
+  name         String
+  postalAdress String
+  email        String?
+  contact      String?
+
+  documents Document[]
+}
+
+model IncomingMail {
+  id         String   @id @default(uuid())
+  sender     Sender   @relation(fields: [senderId], references: [id])
+  receiver   Receiver @relation(fields: [receiverId], references: [id])
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  senderId   String
+  receiverId String
+}
+
+model OutgoingMail {
+  id         String   @id @default(uuid())
+  sender     Sender   @relation(fields: [senderId], references: [id])
+  receiver   Receiver @relation(fields: [receiverId], references: [id])
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  senderId   String
+  receiverId String
+}
