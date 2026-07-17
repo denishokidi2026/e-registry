@@ -1,10 +1,17 @@
-import FieldDate from "@/components/field-date";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import FieldDate from "@/components/feature/field-date";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   FormControl,
   FormField,
   FormItem,
   FormLabel,
+  FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -20,6 +27,7 @@ export function FieldDocumentInformation({
     <Card>
       <CardHeader>
         <CardTitle>Document information</CardTitle>
+        <CardDescription>Metadata of this incoming mail</CardDescription>
       </CardHeader>
       <CardContent className=" space-y-4">
         <FormField
@@ -31,6 +39,7 @@ export function FieldDocumentInformation({
               <FormControl>
                 <Input placeholder="enter file classification" {...field} />
               </FormControl>
+              <FormMessage />
             </FormItem>
           )}
         />
@@ -42,7 +51,8 @@ export function FieldDocumentInformation({
               <FormLabel>Subject</FormLabel>
               <FormControl>
                 <Input placeholder="enter subject" {...field} />
-              </FormControl>
+              </FormControl>{" "}
+              <FormMessage />
             </FormItem>
           )}
         />
@@ -70,8 +80,10 @@ export function FieldDocumentInformation({
                 <Textarea
                   placeholder="optionally enter details about the issue"
                   {...field}
+                  value={field.value!}
                 />
-              </FormControl>
+              </FormControl>{" "}
+              <FormMessage />
             </FormItem>
           )}
         />

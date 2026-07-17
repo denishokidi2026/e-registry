@@ -1,9 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { SenderSchema, senderSchema } from "@/lib/validation";
-import { headers } from "next/headers";
-import { forbidden, unauthorized } from "next/navigation";
+import { ClientSchema, clientSchema } from "@/lib/validation";
 import { cache } from "react";
 
 async function allSenders() {
@@ -11,17 +9,16 @@ async function allSenders() {
 }
 export const getAllSenders = cache(allSenders);
 
-export async function upsertSender(input: SenderSchema) {
-  const { id,user, } = senderSchema.parse(input);
+export async function upsertSender(input: ClientSchema) {
+  const { id, user } = clientSchema.parse(input);
 
-  
   return await prisma.sender.upsert({
     where: { id },
     create: {
-    user:{connect:{id:user.id}}
+      user: { connect: { id: user.id } },
     },
     update: {
-    user:{connect:{id:user.id}}
+      user: { connect: { id: user.id } },
     },
   });
 }

@@ -14,7 +14,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { PlusIcon } from "lucide-react";
-import ButtonAddEditForm from "../../components/incoming-mail/button-add-edit-form";
+import ButtonAddEditForm from "../../components/feature/incoming-mail/button-add-edit-form";
 
 export default function Page() {
   return (

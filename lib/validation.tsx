@@ -11,18 +11,12 @@ export const userSchema = z.object({
 });
 export type UserSchema = z.infer<typeof userSchema>;
 
-export const senderSchema = z.object({
-  id: z.string().optional(),
-  user: userSchema,
-});
-export type SenderSchema = z.infer<typeof senderSchema>;
-
-export const receiverSchema = z.object({
+export const clientSchema = z.object({
   id: z.string().optional(),
   user: userSchema,
   fileNumber: z.string().optional(),
 });
-export type ReceiverSchema = z.infer<typeof receiverSchema>;
+export type ClientSchema = z.infer<typeof clientSchema>;
 
 export const originatingOrganizationSchema = z.object({
   id: z.string().optional(),
@@ -58,7 +52,7 @@ export const documentSchema = z.object({
   dateOnLetter: z.date({ error: "Please choose the correct date on letter" }),
   dateReceived: z.date({ error: "Please choose the correct date received" }),
   originatingOrganization: originatingOrganizationSchema,
-  addressee: addresseeSchema,
+  addressee: addresseeSchema.optional(),
   issue: z.string().nullish(),
   blackMinutings: z.array(blackMinutingsSchema).optional(),
 });
@@ -66,16 +60,16 @@ export type DocumentSchema = z.infer<typeof documentSchema>;
 
 export const incomingMailSchema = z.object({
   id: z.string().optional(),
-  sender: senderSchema,
-  receiver: receiverSchema,
+  sender: clientSchema,
+  receiver: clientSchema,
   document: documentSchema,
 });
 export type IncomingMailSchema = z.infer<typeof incomingMailSchema>;
 
 export const outgoingMailSchema = z.object({
   id: z.string().optional(),
-  sender: senderSchema,
-  receiver: receiverSchema,
+  sender: clientSchema,
+  receiver: clientSchema,
   document: documentSchema,
 });
 export type OutgoingMailSchema = z.infer<typeof outgoingMailSchema>;

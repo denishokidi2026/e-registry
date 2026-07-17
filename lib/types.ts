@@ -1,7 +1,12 @@
 import { Prisma } from "./generated/prisma/client";
 
 export const incomingMailDataInclude = {
-  document: true,
+  document: {
+    include: {
+      originatingOrganization: true,
+      addressee: { include: { user: true } },
+    },
+  },
   sender: { include: { user: true } },
   receiver: { include: { user: true } },
 } satisfies Prisma.IncomingMailInclude;

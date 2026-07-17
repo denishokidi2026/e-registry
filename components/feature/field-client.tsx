@@ -1,4 +1,4 @@
-import ButtonAddEditSender from "@/components/feature/sender/button-add-edit-sender";
+import ButtonAddEditClient from "@/components/feature/sender/button-add-edit-client";
 import {
   ChosenClientCommandItem,
   CommandItemClient,
@@ -25,6 +25,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ClientType } from "@/lib/generated/prisma/enums";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronsUpDownIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
@@ -34,16 +35,22 @@ import {
   FieldValues,
   UseFormReturn,
 } from "react-hook-form";
-import { getAllClients } from "../incoming-mail/action";
+import { getAllClients } from "./incoming-mail/action";
 
 interface Props<T extends FieldValues> {
   form: UseFormReturn<T>;
   name: FieldPath<T>;
+  title: string;
+  showFileNumber?: boolean;
+  clientType: ClientType;
 }
 
 export default function FieldClient<T extends FieldValues>({
   form,
   name,
+  title,
+  showFileNumber,
+  clientType,
 }: Props<T>) {
   const [open, setOpen] = useState(false);
 
@@ -53,14 +60,14 @@ export default function FieldClient<T extends FieldValues>({
   });
   if (status === "pending") {
     return (
-      <div className="flex flex-col">
-        <Skeleton className="w-3/4 h-9" />
+      <div className="flex space-y-2 flex-col">
+        <Skeleton className="w-3/4 h-3" />
         <Skeleton className="w-full h-9" />
       </div>
     );
   }
   if (status === "error") {
-    return <span className="text-destructive">Failed to get {name}s</span>;
+    return <span className="text-destructive">Failed to get {title}s</span>;
   }
   return (
     <FormField
@@ -69,10 +76,15 @@ export default function FieldClient<T extends FieldValues>({
       render={({ field }) => (
         <FormItem>
           <div className="flex gap-2 items-center">
-            <ButtonAddEditSender variant={"outline"} size={"icon-sm"}>
+            <ButtonAddEditClient
+              variant={"outline"}
+              size={"icon-sm"}
+              showFileNumber={showFileNumber}
+              clientType={clientType}
+            >
               <PlusIcon />
-            </ButtonAddEditSender>
-            <FormLabel className="capitalize">{name || "Sender"}</FormLabel>
+            </ButtonAddEditClient>
+            <FormLabel className="capitalize">{title || "Sender"}</FormLabel>
           </div>
           <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger>
@@ -91,7 +103,7 @@ export default function FieldClient<T extends FieldValues>({
                       )}
                     />
                   ) : (
-                    `Choose ${name}...`
+                    `Choose ${title}...`
                   )}
                   <ChevronsUpDownIcon className="opacity-50" />
                 </Button>
@@ -100,13 +112,18 @@ export default function FieldClient<T extends FieldValues>({
             <PopoverContent className="w-fit  p-0">
               <Command>
                 <CommandInput
-                  placeholder={`Search ${name}...`}
+                  placeholder={`Search ${title}...`}
                   className="h-9"
                 />
                 <CommandList>
                   <CommandEmpty className="space-y-3">
-                    <span className="block">No such {name} found.</span>
-                    <ButtonAddEditSender>Add it</ButtonAddEditSender>
+                    <span className="block">No such {title} found.</span>
+                    <ButtonAddEditClient
+                      showFileNumber={showFileNumber}
+                      clientType={clientType}
+                    >
+                      Add it
+                    </ButtonAddEditClient>
                   </CommandEmpty>
                   <CommandGroup>
                     {allSenders.map((sender) => {
