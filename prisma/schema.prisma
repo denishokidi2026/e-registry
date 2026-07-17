@@ -5,7 +5,7 @@
 
 generator client {
   provider = "prisma-client"
-  output   = "../app/generated/prisma"
+  output   = "../lib/generated/prisma"
 }
 
 datasource db {
@@ -66,6 +66,8 @@ model Document {
   isuue                     String?
   adresseeId                String
   blackMinutings            BlackMinuting[]
+  incomingMails             IncomingMail[]
+  outgoingMails             OutgoingMail[]
 }
 
 model BlackMinuting {
@@ -97,6 +99,8 @@ model IncomingMail {
   updatedAt  DateTime @updatedAt
   senderId   String
   receiverId String
+  document   Document @relation(fields: [documentId], references: [id])
+  documentId String
 }
 
 model OutgoingMail {
@@ -107,4 +111,6 @@ model OutgoingMail {
   updatedAt  DateTime @updatedAt
   senderId   String
   receiverId String
+  document   Document @relation(fields: [documentId], references: [id])
+  documentId String
 }

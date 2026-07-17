@@ -55,4 +55,11 @@ function Button({
   )
 }
 
-export { Button, buttonVariants }
+interface ButtonProps
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {
+  asChild?: boolean;
+}
+export { Button, buttonVariants };
+export type { ButtonProps };

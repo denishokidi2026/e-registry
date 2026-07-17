@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { prisma } from "../lib/prisma";
+import { prisma } from "../../lib/prisma";
 import { Badge } from "@/components/ui/badge";
 
 export default async function Page(){
