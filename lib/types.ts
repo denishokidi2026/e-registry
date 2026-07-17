@@ -1,24 +1,22 @@
-import { Prisma } from "./generated/prisma/client"
+import { Prisma } from "./generated/prisma/client";
 
-export const incomingMailDataInclude= {
-document: true,
- receiver:{include:{user:true}},
- sender:{include:{user:true}},
-} satisfies Prisma.IncomingMailInclude
+export const incomingMailDataInclude = {
+  document: true,
+  sender: { include: { user: true } },
+  receiver: { include: { user: true } },
+} satisfies Prisma.IncomingMailInclude;
 export type IncomingMailData = Prisma.IncomingMailGetPayload<{
-    include: typeof incomingMailDataInclude
-}>
+  include: typeof incomingMailDataInclude;
+}>;
 
-export const senderDataInclude= {
-user: true,
-} satisfies Prisma.SenderInclude
-export type SenderData = Prisma.SenderGetPayload<{
-    include: typeof senderDataInclude
-}>
-
-export const userDataInclude= {
-
-} satisfies Prisma.UserInclude
+export const userDataInclude = {} satisfies Prisma.UserInclude;
 export type UserData = Prisma.UserGetPayload<{
-    include: typeof userDataInclude
-}>
+  include: typeof userDataInclude;
+}>;
+
+export const clientDataInclude = {
+  user: true,
+} satisfies Prisma.ClientInclude;
+export type ClientData = Prisma.ClientGetPayload<{
+  include: typeof clientDataInclude;
+}>;

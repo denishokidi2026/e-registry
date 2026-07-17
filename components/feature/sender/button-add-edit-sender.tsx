@@ -3,7 +3,7 @@
 import { SenderData } from "@/lib/types";
 
 import { useState } from "react";
-import { Button, ButtonProps } from "../ui/button";
+import { Button, ButtonProps } from "../../ui/button";
 import FormAddEditSender from "./form-add-edit-sender";
 
 interface Props extends ButtonProps {

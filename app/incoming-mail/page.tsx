@@ -13,8 +13,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import ButtonAddEditForm from "./button-add-edit-form";
 import { PlusIcon } from "lucide-react";
+import ButtonAddEditForm from "../../components/incoming-mail/button-add-edit-form";
 
 export default function Page() {
   return (

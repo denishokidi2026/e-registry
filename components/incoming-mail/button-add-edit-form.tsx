@@ -1,14 +1,6 @@
 "use client";
 
-import { useForm } from "react-hook-form";
-import {
-  incomingMailSchema,
-  IncomingMailSchema,
-  ReceiverSchema,
-  SenderSchema,
-} from "../../lib/validation";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { IncomingMailData } from "../../lib/types";
+import { Form } from "@/components/ui/form";
 import {
   Sheet,
   SheetContent,
@@ -16,11 +8,19 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { useState } from "react";
 import { Button, ButtonProps } from "@base-ui/react";
-import { Form } from "@/components/ui/form";
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { IncomingMailData } from "../../lib/types";
+import {
+  incomingMailSchema,
+  IncomingMailSchema,
+  ReceiverSchema,
+  SenderSchema,
+} from "../../lib/validation";
 import { FieldDocumentInformation } from "./field-document-information";
+import { FieldSenderReceiver } from "./field-sender-receiver";
 
 interface Props extends ButtonProps {
   incomingMail?: IncomingMailData;
@@ -51,13 +51,12 @@ export default function ButtonAddEditForm({ incomingMail, ...props }: Props) {
           </SheetHeader>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)}>
-             <div>
-               <div>
-              <FieldDocumentInformation form={form}
-              />
-              
+              <div>
+                <div>
+                  <FieldDocumentInformation form={form} />
+                  <FieldSenderReceiver form={form} />
+                </div>
               </div>
-             </div>
             </form>
           </Form>
         </div>

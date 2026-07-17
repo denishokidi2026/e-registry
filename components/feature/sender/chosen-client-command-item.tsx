@@ -7,26 +7,28 @@ import {
   ItemMedia,
   ItemTitle,
 } from "@/components/ui/item";
-import { UserData } from "@/lib/types";
+import { ClientData } from "@/lib/types";
 import { cn, getColorsFromText, getNameInitials } from "@/lib/utils";
 import { CheckIcon } from "lucide-react";
 
 interface Props {
-  user: UserData | undefined;
+  client: ClientData | undefined;
   isChecked: boolean;
   avatarSize?: string;
   className?: string;
 }
-export function CommandItemUser({
-  user,
+export function CommandItemClient({
+  client,
   isChecked,
   avatarSize = "45px",
   className,
 }: Props) {
-  if (!user) {
+  if (!client) {
     return null;
   }
-  const {  name,title } = user;
+  const {
+    user: { name, title },
+  } = client;
   const { color2: BG_GRADIENT } = getColorsFromText(name);
 
   return (
@@ -41,7 +43,7 @@ export function CommandItemUser({
           }
           className="size-(--avatar-size)"
         >
-          <AvatarImage src={undefined} alt="user profile" />
+          <AvatarImage src={undefined} alt="client profile" />
           <AvatarFallback className="bg-radial to-(--bg-gradient) from-(--bg-gradient)/50 text-(--bg-gradient) text-xl font-bold">
             {getNameInitials(name)}
           </AvatarFallback>
@@ -58,16 +60,16 @@ export function CommandItemUser({
   );
 }
 
-export function ChosenUserCommandItem({
-  user,
+export function ChosenClientCommandItem({
+  client,
 }: {
-  user: UserData | undefined;
+  client: ClientData | undefined;
 }) {
-  if (!user) return null;
-  const { name } = user;
+  if (!client) return null;
+  const { user } = client;
   return (
     <div className="flex max-w-md justify-between gap-2 items-center">
-      <p className="line-clamp-1 text-ellipsis">{name}</p>
+      <p className="line-clamp-1 text-ellipsis">{user.name}</p>
     </div>
   );
 }

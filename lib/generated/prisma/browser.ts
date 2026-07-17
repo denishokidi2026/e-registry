@@ -23,20 +23,10 @@ export * from './enums';
  */
 export type User = Prisma.UserModel
 /**
- * Model Sender
+ * Model Client
  * 
  */
-export type Sender = Prisma.SenderModel
-/**
- * Model Receiver
- * 
- */
-export type Receiver = Prisma.ReceiverModel
-/**
- * Model Adressee
- * 
- */
-export type Adressee = Prisma.AdresseeModel
+export type Client = Prisma.ClientModel
 /**
  * Model Document
  * 

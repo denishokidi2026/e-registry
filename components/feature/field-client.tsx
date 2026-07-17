@@ -1,45 +1,81 @@
-import { IncomingMailSchema } from "@/lib/validation";
-import { useQuery } from "@tanstack/react-query";
-import { UseFormReturn } from "react-hook-form";
-import { getAllUsers } from "./action";
+import ButtonAddEditSender from "@/components/feature/sender/button-add-edit-sender";
+import {
+  ChosenClientCommandItem,
+  CommandItemClient,
+} from "@/components/feature/sender/chosen-client-command-item";
+import { Button } from "@/components/ui/button";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import {
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
-import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import ButtonAddEditSender from "@/components/sender/button-add-edit-sender";
+import { useQuery } from "@tanstack/react-query";
 import { ChevronsUpDownIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Button } from "@/components/ui/button";
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
-import { ChosenUserCommandItem } from "@/components/sender/choosen-user-command-item";
+import {
+  FieldPath,
+  FieldPathValue,
+  FieldValues,
+  UseFormReturn,
+} from "react-hook-form";
+import { getAllClients } from "../incoming-mail/action";
 
-export default function FieldSender({form}:{form: UseFormReturn<IncomingMailSchema>}){
-  const [open,setOpen] =useState(false)
-const {status,data:allUsers} = useQuery({
-    queryKey:['all-users'],
-    queryFn: getAllUsers
-})
-    if(status==='pending'){
-        return <div className="flex flex-col">
-            <Skeleton className="w-3/4 h-9"/>
-            <Skeleton className="w-full h-9"/>
-        </div>
-    }
-    if(status==='error'){
-      return <span className="text-destructive">Failed to get senders</span>
-    }
-    return <FormField
-    control={form.control}
-    name="sender"
+interface Props<T extends FieldValues> {
+  form: UseFormReturn<T>;
+  name: FieldPath<T>;
+}
+
+export default function FieldClient<T extends FieldValues>({
+  form,
+  name,
+}: Props<T>) {
+  const [open, setOpen] = useState(false);
+
+  const { status, data: allSenders } = useQuery({
+    queryKey: ["all-clients"],
+    queryFn: getAllClients,
+  });
+  if (status === "pending") {
+    return (
+      <div className="flex flex-col">
+        <Skeleton className="w-3/4 h-9" />
+        <Skeleton className="w-full h-9" />
+      </div>
+    );
+  }
+  if (status === "error") {
+    return <span className="text-destructive">Failed to get {name}s</span>;
+  }
+  return (
+    <FormField
+      control={form.control}
+      name={name}
       render={({ field }) => (
         <FormItem>
           <div className="flex gap-2 items-center">
             <ButtonAddEditSender variant={"outline"} size={"icon-sm"}>
               <PlusIcon />
             </ButtonAddEditSender>
-            <FormLabel>{ "Sender"}</FormLabel>
+            <FormLabel className="capitalize">{name || "Sender"}</FormLabel>
           </div>
           <Popover open={open} onOpenChange={setOpen}>
-            <PopoverTrigger >
+            <PopoverTrigger>
               <FormControl>
                 <Button
                   variant="outline"
@@ -49,13 +85,13 @@ const {status,data:allUsers} = useQuery({
                   className="w-full justify-between"
                 >
                   {field.value ? (
-                    <ChosenUserCommandItem 
-                      user={allUsers.find(
+                    <ChosenClientCommandItem
+                      client={allSenders.find(
                         (user) => user.id === field.value.id,
                       )}
                     />
                   ) : (
-                    "Choose sender..."
+                    `Choose ${name}...`
                   )}
                   <ChevronsUpDownIcon className="opacity-50" />
                 </Button>
@@ -64,16 +100,16 @@ const {status,data:allUsers} = useQuery({
             <PopoverContent className="w-fit  p-0">
               <Command>
                 <CommandInput
-                  placeholder={ "Search sender..."}
+                  placeholder={`Search ${name}...`}
                   className="h-9"
                 />
                 <CommandList>
                   <CommandEmpty className="space-y-3">
-                    <span className="block">No such sender found.</span>
+                    <span className="block">No such {name} found.</span>
                     <ButtonAddEditSender>Add it</ButtonAddEditSender>
                   </CommandEmpty>
                   <CommandGroup>
-                    {senders.map((sender) => {
+                    {allSenders.map((sender) => {
                       // eslint-disable-next-line @typescript-eslint/no-unused-vars
                       const { id, ...shreddedSender } = sender;
                       const value = (
@@ -95,8 +131,8 @@ const {status,data:allUsers} = useQuery({
                             setOpen(false);
                           }}
                         >
-                          <CommandItemSender
-                            sender={sender}
+                          <CommandItemClient
+                            client={sender}
                             isChecked={field.value?.id === sender.id}
                             className="p-0"
                           />
@@ -112,7 +148,6 @@ const {status,data:allUsers} = useQuery({
           <FormMessage />
         </FormItem>
       )}
-    
     />
+  );
 }
-

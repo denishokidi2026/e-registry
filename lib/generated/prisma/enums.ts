@@ -9,6 +9,15 @@
 * 🟢 You can import this file directly.
 */
 
+export const ClientType = {
+  RECEIVER: 'RECEIVER',
+  SENDER: 'SENDER',
+  ADDRESSEE: 'ADDRESSEE'
+} as const
+
+export type ClientType = (typeof ClientType)[keyof typeof ClientType]
+
+
 export const Role = {
   ADMIN: 'ADMIN',
   USER: 'USER',

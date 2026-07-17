@@ -52,9 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
-  Sender: 'Sender',
-  Receiver: 'Receiver',
-  Adressee: 'Adressee',
+  Client: 'Client',
   Document: 'Document',
   BlackMinuting: 'BlackMinuting',
   OriginatingOrganization: 'OriginatingOrganization',
@@ -90,29 +88,14 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
-export const SenderScalarFieldEnum = {
+export const ClientScalarFieldEnum = {
   id: 'id',
-  userId: 'userId'
+  userId: 'userId',
+  clientType: 'clientType',
+  fileNumber: 'fileNumber'
 } as const
 
-export type SenderScalarFieldEnum = (typeof SenderScalarFieldEnum)[keyof typeof SenderScalarFieldEnum]
-
-
-export const ReceiverScalarFieldEnum = {
-  id: 'id',
-  fileNumber: 'fileNumber',
-  userId: 'userId'
-} as const
-
-export type ReceiverScalarFieldEnum = (typeof ReceiverScalarFieldEnum)[keyof typeof ReceiverScalarFieldEnum]
-
-
-export const AdresseeScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId'
-} as const
-
-export type AdresseeScalarFieldEnum = (typeof AdresseeScalarFieldEnum)[keyof typeof AdresseeScalarFieldEnum]
+export type ClientScalarFieldEnum = (typeof ClientScalarFieldEnum)[keyof typeof ClientScalarFieldEnum]
 
 
 export const DocumentScalarFieldEnum = {
@@ -122,8 +105,8 @@ export const DocumentScalarFieldEnum = {
   dateOnLetter: 'dateOnLetter',
   dateReceived: 'dateReceived',
   originatingOrganizationId: 'originatingOrganizationId',
-  isuue: 'isuue',
-  adresseeId: 'adresseeId'
+  issue: 'issue',
+  clientId: 'clientId'
 } as const
 
 export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
@@ -133,9 +116,9 @@ export const BlackMinutingScalarFieldEnum = {
   id: 'id',
   date: 'date',
   folio: 'folio',
-  actionofficer: 'actionofficer',
+  actionOfficer: 'actionOfficer',
   actionTaken: 'actionTaken',
-  passToofficer: 'passToofficer',
+  passToOfficer: 'passToOfficer',
   documentId: 'documentId'
 } as const
 
@@ -145,7 +128,7 @@ export type BlackMinutingScalarFieldEnum = (typeof BlackMinutingScalarFieldEnum)
 export const OriginatingOrganizationScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  postalAdress: 'postalAdress',
+  postalAddress: 'postalAddress',
   email: 'email',
   contact: 'contact'
 } as const

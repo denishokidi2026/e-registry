@@ -27,7 +27,7 @@ export type AggregateOriginatingOrganization = {
 export type OriginatingOrganizationMinAggregateOutputType = {
   id: string | null
   name: string | null
-  postalAdress: string | null
+  postalAddress: string | null
   email: string | null
   contact: string | null
 }
@@ -35,7 +35,7 @@ export type OriginatingOrganizationMinAggregateOutputType = {
 export type OriginatingOrganizationMaxAggregateOutputType = {
   id: string | null
   name: string | null
-  postalAdress: string | null
+  postalAddress: string | null
   email: string | null
   contact: string | null
 }
@@ -43,7 +43,7 @@ export type OriginatingOrganizationMaxAggregateOutputType = {
 export type OriginatingOrganizationCountAggregateOutputType = {
   id: number
   name: number
-  postalAdress: number
+  postalAddress: number
   email: number
   contact: number
   _all: number
@@ -53,7 +53,7 @@ export type OriginatingOrganizationCountAggregateOutputType = {
 export type OriginatingOrganizationMinAggregateInputType = {
   id?: true
   name?: true
-  postalAdress?: true
+  postalAddress?: true
   email?: true
   contact?: true
 }
@@ -61,7 +61,7 @@ export type OriginatingOrganizationMinAggregateInputType = {
 export type OriginatingOrganizationMaxAggregateInputType = {
   id?: true
   name?: true
-  postalAdress?: true
+  postalAddress?: true
   email?: true
   contact?: true
 }
@@ -69,7 +69,7 @@ export type OriginatingOrganizationMaxAggregateInputType = {
 export type OriginatingOrganizationCountAggregateInputType = {
   id?: true
   name?: true
-  postalAdress?: true
+  postalAddress?: true
   email?: true
   contact?: true
   _all?: true
@@ -150,7 +150,7 @@ export type OriginatingOrganizationGroupByArgs<ExtArgs extends runtime.Types.Ext
 export type OriginatingOrganizationGroupByOutputType = {
   id: string
   name: string
-  postalAdress: string
+  postalAddress: string
   email: string | null
   contact: string | null
   _count: OriginatingOrganizationCountAggregateOutputType | null
@@ -179,7 +179,7 @@ export type OriginatingOrganizationWhereInput = {
   NOT?: Prisma.OriginatingOrganizationWhereInput | Prisma.OriginatingOrganizationWhereInput[]
   id?: Prisma.StringFilter<"OriginatingOrganization"> | string
   name?: Prisma.StringFilter<"OriginatingOrganization"> | string
-  postalAdress?: Prisma.StringFilter<"OriginatingOrganization"> | string
+  postalAddress?: Prisma.StringFilter<"OriginatingOrganization"> | string
   email?: Prisma.StringNullableFilter<"OriginatingOrganization"> | string | null
   contact?: Prisma.StringNullableFilter<"OriginatingOrganization"> | string | null
   documents?: Prisma.DocumentListRelationFilter
@@ -188,7 +188,7 @@ export type OriginatingOrganizationWhereInput = {
 export type OriginatingOrganizationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  postalAdress?: Prisma.SortOrder
+  postalAddress?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   contact?: Prisma.SortOrderInput | Prisma.SortOrder
   documents?: Prisma.DocumentOrderByRelationAggregateInput
@@ -200,7 +200,7 @@ export type OriginatingOrganizationWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.OriginatingOrganizationWhereInput[]
   NOT?: Prisma.OriginatingOrganizationWhereInput | Prisma.OriginatingOrganizationWhereInput[]
   name?: Prisma.StringFilter<"OriginatingOrganization"> | string
-  postalAdress?: Prisma.StringFilter<"OriginatingOrganization"> | string
+  postalAddress?: Prisma.StringFilter<"OriginatingOrganization"> | string
   email?: Prisma.StringNullableFilter<"OriginatingOrganization"> | string | null
   contact?: Prisma.StringNullableFilter<"OriginatingOrganization"> | string | null
   documents?: Prisma.DocumentListRelationFilter
@@ -209,7 +209,7 @@ export type OriginatingOrganizationWhereUniqueInput = Prisma.AtLeast<{
 export type OriginatingOrganizationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  postalAdress?: Prisma.SortOrder
+  postalAddress?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   contact?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.OriginatingOrganizationCountOrderByAggregateInput
@@ -223,7 +223,7 @@ export type OriginatingOrganizationScalarWhereWithAggregatesInput = {
   NOT?: Prisma.OriginatingOrganizationScalarWhereWithAggregatesInput | Prisma.OriginatingOrganizationScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"OriginatingOrganization"> | string
   name?: Prisma.StringWithAggregatesFilter<"OriginatingOrganization"> | string
-  postalAdress?: Prisma.StringWithAggregatesFilter<"OriginatingOrganization"> | string
+  postalAddress?: Prisma.StringWithAggregatesFilter<"OriginatingOrganization"> | string
   email?: Prisma.StringNullableWithAggregatesFilter<"OriginatingOrganization"> | string | null
   contact?: Prisma.StringNullableWithAggregatesFilter<"OriginatingOrganization"> | string | null
 }
@@ -231,7 +231,7 @@ export type OriginatingOrganizationScalarWhereWithAggregatesInput = {
 export type OriginatingOrganizationCreateInput = {
   id?: string
   name: string
-  postalAdress: string
+  postalAddress: string
   email?: string | null
   contact?: string | null
   documents?: Prisma.DocumentCreateNestedManyWithoutOriginatingOrganizationInput
@@ -240,7 +240,7 @@ export type OriginatingOrganizationCreateInput = {
 export type OriginatingOrganizationUncheckedCreateInput = {
   id?: string
   name: string
-  postalAdress: string
+  postalAddress: string
   email?: string | null
   contact?: string | null
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOriginatingOrganizationInput
@@ -249,7 +249,7 @@ export type OriginatingOrganizationUncheckedCreateInput = {
 export type OriginatingOrganizationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  postalAdress?: Prisma.StringFieldUpdateOperationsInput | string
+  postalAddress?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   documents?: Prisma.DocumentUpdateManyWithoutOriginatingOrganizationNestedInput
@@ -258,7 +258,7 @@ export type OriginatingOrganizationUpdateInput = {
 export type OriginatingOrganizationUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  postalAdress?: Prisma.StringFieldUpdateOperationsInput | string
+  postalAddress?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOriginatingOrganizationNestedInput
@@ -267,7 +267,7 @@ export type OriginatingOrganizationUncheckedUpdateInput = {
 export type OriginatingOrganizationCreateManyInput = {
   id?: string
   name: string
-  postalAdress: string
+  postalAddress: string
   email?: string | null
   contact?: string | null
 }
@@ -275,7 +275,7 @@ export type OriginatingOrganizationCreateManyInput = {
 export type OriginatingOrganizationUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  postalAdress?: Prisma.StringFieldUpdateOperationsInput | string
+  postalAddress?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -283,7 +283,7 @@ export type OriginatingOrganizationUpdateManyMutationInput = {
 export type OriginatingOrganizationUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  postalAdress?: Prisma.StringFieldUpdateOperationsInput | string
+  postalAddress?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -296,7 +296,7 @@ export type OriginatingOrganizationNullableScalarRelationFilter = {
 export type OriginatingOrganizationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  postalAdress?: Prisma.SortOrder
+  postalAddress?: Prisma.SortOrder
   email?: Prisma.SortOrder
   contact?: Prisma.SortOrder
 }
@@ -304,7 +304,7 @@ export type OriginatingOrganizationCountOrderByAggregateInput = {
 export type OriginatingOrganizationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  postalAdress?: Prisma.SortOrder
+  postalAddress?: Prisma.SortOrder
   email?: Prisma.SortOrder
   contact?: Prisma.SortOrder
 }
@@ -312,7 +312,7 @@ export type OriginatingOrganizationMaxOrderByAggregateInput = {
 export type OriginatingOrganizationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  postalAdress?: Prisma.SortOrder
+  postalAddress?: Prisma.SortOrder
   email?: Prisma.SortOrder
   contact?: Prisma.SortOrder
 }
@@ -336,7 +336,7 @@ export type OriginatingOrganizationUpdateOneWithoutDocumentsNestedInput = {
 export type OriginatingOrganizationCreateWithoutDocumentsInput = {
   id?: string
   name: string
-  postalAdress: string
+  postalAddress: string
   email?: string | null
   contact?: string | null
 }
@@ -344,7 +344,7 @@ export type OriginatingOrganizationCreateWithoutDocumentsInput = {
 export type OriginatingOrganizationUncheckedCreateWithoutDocumentsInput = {
   id?: string
   name: string
-  postalAdress: string
+  postalAddress: string
   email?: string | null
   contact?: string | null
 }
@@ -368,7 +368,7 @@ export type OriginatingOrganizationUpdateToOneWithWhereWithoutDocumentsInput = {
 export type OriginatingOrganizationUpdateWithoutDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  postalAdress?: Prisma.StringFieldUpdateOperationsInput | string
+  postalAddress?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -376,7 +376,7 @@ export type OriginatingOrganizationUpdateWithoutDocumentsInput = {
 export type OriginatingOrganizationUncheckedUpdateWithoutDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  postalAdress?: Prisma.StringFieldUpdateOperationsInput | string
+  postalAddress?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -415,7 +415,7 @@ export type OriginatingOrganizationCountOutputTypeCountDocumentsArgs<ExtArgs ext
 export type OriginatingOrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  postalAdress?: boolean
+  postalAddress?: boolean
   email?: boolean
   contact?: boolean
   documents?: boolean | Prisma.OriginatingOrganization$documentsArgs<ExtArgs>
@@ -425,7 +425,7 @@ export type OriginatingOrganizationSelect<ExtArgs extends runtime.Types.Extensio
 export type OriginatingOrganizationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  postalAdress?: boolean
+  postalAddress?: boolean
   email?: boolean
   contact?: boolean
 }, ExtArgs["result"]["originatingOrganization"]>
@@ -433,7 +433,7 @@ export type OriginatingOrganizationSelectCreateManyAndReturn<ExtArgs extends run
 export type OriginatingOrganizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  postalAdress?: boolean
+  postalAddress?: boolean
   email?: boolean
   contact?: boolean
 }, ExtArgs["result"]["originatingOrganization"]>
@@ -441,12 +441,12 @@ export type OriginatingOrganizationSelectUpdateManyAndReturn<ExtArgs extends run
 export type OriginatingOrganizationSelectScalar = {
   id?: boolean
   name?: boolean
-  postalAdress?: boolean
+  postalAddress?: boolean
   email?: boolean
   contact?: boolean
 }
 
-export type OriginatingOrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "postalAdress" | "email" | "contact", ExtArgs["result"]["originatingOrganization"]>
+export type OriginatingOrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "postalAddress" | "email" | "contact", ExtArgs["result"]["originatingOrganization"]>
 export type OriginatingOrganizationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   documents?: boolean | Prisma.OriginatingOrganization$documentsArgs<ExtArgs>
   _count?: boolean | Prisma.OriginatingOrganizationCountOutputTypeDefaultArgs<ExtArgs>
@@ -462,7 +462,7 @@ export type $OriginatingOrganizationPayload<ExtArgs extends runtime.Types.Extens
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
-    postalAdress: string
+    postalAddress: string
     email: string | null
     contact: string | null
   }, ExtArgs["result"]["originatingOrganization"]>
@@ -891,7 +891,7 @@ export interface Prisma__OriginatingOrganizationClient<T, Null = never, ExtArgs 
 export interface OriginatingOrganizationFieldRefs {
   readonly id: Prisma.FieldRef<"OriginatingOrganization", 'String'>
   readonly name: Prisma.FieldRef<"OriginatingOrganization", 'String'>
-  readonly postalAdress: Prisma.FieldRef<"OriginatingOrganization", 'String'>
+  readonly postalAddress: Prisma.FieldRef<"OriginatingOrganization", 'String'>
   readonly email: Prisma.FieldRef<"OriginatingOrganization", 'String'>
   readonly contact: Prisma.FieldRef<"OriginatingOrganization", 'String'>
 }

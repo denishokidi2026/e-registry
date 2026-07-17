@@ -9,9 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User'
-export type * from './models/Sender'
-export type * from './models/Receiver'
-export type * from './models/Adressee'
+export type * from './models/Client'
 export type * from './models/Document'
 export type * from './models/BlackMinuting'
 export type * from './models/OriginatingOrganization'

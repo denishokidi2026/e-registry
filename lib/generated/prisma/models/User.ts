@@ -190,9 +190,7 @@ export type UserWhereInput = {
   email?: Prisma.StringNullableFilter<"User"> | string | null
   contact?: Prisma.StringNullableFilter<"User"> | string | null
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
-  senders?: Prisma.SenderListRelationFilter
-  receivers?: Prisma.ReceiverListRelationFilter
-  adressees?: Prisma.AdresseeListRelationFilter
+  clients?: Prisma.ClientListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -202,9 +200,7 @@ export type UserOrderByWithRelationInput = {
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   contact?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
-  senders?: Prisma.SenderOrderByRelationAggregateInput
-  receivers?: Prisma.ReceiverOrderByRelationAggregateInput
-  adressees?: Prisma.AdresseeOrderByRelationAggregateInput
+  clients?: Prisma.ClientOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -217,9 +213,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   title?: Prisma.StringFilter<"User"> | string
   contact?: Prisma.StringNullableFilter<"User"> | string | null
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
-  senders?: Prisma.SenderListRelationFilter
-  receivers?: Prisma.ReceiverListRelationFilter
-  adressees?: Prisma.AdresseeListRelationFilter
+  clients?: Prisma.ClientListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -253,9 +247,7 @@ export type UserCreateInput = {
   email?: string | null
   contact?: string | null
   role?: $Enums.Role
-  senders?: Prisma.SenderCreateNestedManyWithoutUserInput
-  receivers?: Prisma.ReceiverCreateNestedManyWithoutUserInput
-  adressees?: Prisma.AdresseeCreateNestedManyWithoutUserInput
+  clients?: Prisma.ClientCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -265,9 +257,7 @@ export type UserUncheckedCreateInput = {
   email?: string | null
   contact?: string | null
   role?: $Enums.Role
-  senders?: Prisma.SenderUncheckedCreateNestedManyWithoutUserInput
-  receivers?: Prisma.ReceiverUncheckedCreateNestedManyWithoutUserInput
-  adressees?: Prisma.AdresseeUncheckedCreateNestedManyWithoutUserInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -277,9 +267,7 @@ export type UserUpdateInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  senders?: Prisma.SenderUpdateManyWithoutUserNestedInput
-  receivers?: Prisma.ReceiverUpdateManyWithoutUserNestedInput
-  adressees?: Prisma.AdresseeUpdateManyWithoutUserNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -289,9 +277,7 @@ export type UserUncheckedUpdateInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  senders?: Prisma.SenderUncheckedUpdateManyWithoutUserNestedInput
-  receivers?: Prisma.ReceiverUncheckedUpdateManyWithoutUserNestedInput
-  adressees?: Prisma.AdresseeUncheckedUpdateManyWithoutUserNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -365,226 +351,70 @@ export type EnumRoleFieldUpdateOperationsInput = {
   set?: $Enums.Role
 }
 
-export type UserCreateNestedOneWithoutSendersInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutSendersInput, Prisma.UserUncheckedCreateWithoutSendersInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSendersInput
+export type UserCreateNestedOneWithoutClientsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClientsInput, Prisma.UserUncheckedCreateWithoutClientsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClientsInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneRequiredWithoutSendersNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutSendersInput, Prisma.UserUncheckedCreateWithoutSendersInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSendersInput
-  upsert?: Prisma.UserUpsertWithoutSendersInput
+export type UserUpdateOneRequiredWithoutClientsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClientsInput, Prisma.UserUncheckedCreateWithoutClientsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClientsInput
+  upsert?: Prisma.UserUpsertWithoutClientsInput
   connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSendersInput, Prisma.UserUpdateWithoutSendersInput>, Prisma.UserUncheckedUpdateWithoutSendersInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClientsInput, Prisma.UserUpdateWithoutClientsInput>, Prisma.UserUncheckedUpdateWithoutClientsInput>
 }
 
-export type UserCreateNestedOneWithoutReceiversInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutReceiversInput, Prisma.UserUncheckedCreateWithoutReceiversInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceiversInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutReceiversNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutReceiversInput, Prisma.UserUncheckedCreateWithoutReceiversInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceiversInput
-  upsert?: Prisma.UserUpsertWithoutReceiversInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReceiversInput, Prisma.UserUpdateWithoutReceiversInput>, Prisma.UserUncheckedUpdateWithoutReceiversInput>
-}
-
-export type UserCreateNestedOneWithoutAdresseesInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutAdresseesInput, Prisma.UserUncheckedCreateWithoutAdresseesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAdresseesInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutAdresseesNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutAdresseesInput, Prisma.UserUncheckedCreateWithoutAdresseesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAdresseesInput
-  upsert?: Prisma.UserUpsertWithoutAdresseesInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAdresseesInput, Prisma.UserUpdateWithoutAdresseesInput>, Prisma.UserUncheckedUpdateWithoutAdresseesInput>
-}
-
-export type UserCreateWithoutSendersInput = {
+export type UserCreateWithoutClientsInput = {
   id?: string
   name: string
   title: string
   email?: string | null
   contact?: string | null
   role?: $Enums.Role
-  receivers?: Prisma.ReceiverCreateNestedManyWithoutUserInput
-  adressees?: Prisma.AdresseeCreateNestedManyWithoutUserInput
 }
 
-export type UserUncheckedCreateWithoutSendersInput = {
+export type UserUncheckedCreateWithoutClientsInput = {
   id?: string
   name: string
   title: string
   email?: string | null
   contact?: string | null
   role?: $Enums.Role
-  receivers?: Prisma.ReceiverUncheckedCreateNestedManyWithoutUserInput
-  adressees?: Prisma.AdresseeUncheckedCreateNestedManyWithoutUserInput
 }
 
-export type UserCreateOrConnectWithoutSendersInput = {
+export type UserCreateOrConnectWithoutClientsInput = {
   where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutSendersInput, Prisma.UserUncheckedCreateWithoutSendersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutClientsInput, Prisma.UserUncheckedCreateWithoutClientsInput>
 }
 
-export type UserUpsertWithoutSendersInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutSendersInput, Prisma.UserUncheckedUpdateWithoutSendersInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutSendersInput, Prisma.UserUncheckedCreateWithoutSendersInput>
+export type UserUpsertWithoutClientsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutClientsInput, Prisma.UserUncheckedUpdateWithoutClientsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutClientsInput, Prisma.UserUncheckedCreateWithoutClientsInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutSendersInput = {
+export type UserUpdateToOneWithWhereWithoutClientsInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutSendersInput, Prisma.UserUncheckedUpdateWithoutSendersInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutClientsInput, Prisma.UserUncheckedUpdateWithoutClientsInput>
 }
 
-export type UserUpdateWithoutSendersInput = {
+export type UserUpdateWithoutClientsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  receivers?: Prisma.ReceiverUpdateManyWithoutUserNestedInput
-  adressees?: Prisma.AdresseeUpdateManyWithoutUserNestedInput
 }
 
-export type UserUncheckedUpdateWithoutSendersInput = {
+export type UserUncheckedUpdateWithoutClientsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  receivers?: Prisma.ReceiverUncheckedUpdateManyWithoutUserNestedInput
-  adressees?: Prisma.AdresseeUncheckedUpdateManyWithoutUserNestedInput
-}
-
-export type UserCreateWithoutReceiversInput = {
-  id?: string
-  name: string
-  title: string
-  email?: string | null
-  contact?: string | null
-  role?: $Enums.Role
-  senders?: Prisma.SenderCreateNestedManyWithoutUserInput
-  adressees?: Prisma.AdresseeCreateNestedManyWithoutUserInput
-}
-
-export type UserUncheckedCreateWithoutReceiversInput = {
-  id?: string
-  name: string
-  title: string
-  email?: string | null
-  contact?: string | null
-  role?: $Enums.Role
-  senders?: Prisma.SenderUncheckedCreateNestedManyWithoutUserInput
-  adressees?: Prisma.AdresseeUncheckedCreateNestedManyWithoutUserInput
-}
-
-export type UserCreateOrConnectWithoutReceiversInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutReceiversInput, Prisma.UserUncheckedCreateWithoutReceiversInput>
-}
-
-export type UserUpsertWithoutReceiversInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutReceiversInput, Prisma.UserUncheckedUpdateWithoutReceiversInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutReceiversInput, Prisma.UserUncheckedCreateWithoutReceiversInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutReceiversInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutReceiversInput, Prisma.UserUncheckedUpdateWithoutReceiversInput>
-}
-
-export type UserUpdateWithoutReceiversInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  senders?: Prisma.SenderUpdateManyWithoutUserNestedInput
-  adressees?: Prisma.AdresseeUpdateManyWithoutUserNestedInput
-}
-
-export type UserUncheckedUpdateWithoutReceiversInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  senders?: Prisma.SenderUncheckedUpdateManyWithoutUserNestedInput
-  adressees?: Prisma.AdresseeUncheckedUpdateManyWithoutUserNestedInput
-}
-
-export type UserCreateWithoutAdresseesInput = {
-  id?: string
-  name: string
-  title: string
-  email?: string | null
-  contact?: string | null
-  role?: $Enums.Role
-  senders?: Prisma.SenderCreateNestedManyWithoutUserInput
-  receivers?: Prisma.ReceiverCreateNestedManyWithoutUserInput
-}
-
-export type UserUncheckedCreateWithoutAdresseesInput = {
-  id?: string
-  name: string
-  title: string
-  email?: string | null
-  contact?: string | null
-  role?: $Enums.Role
-  senders?: Prisma.SenderUncheckedCreateNestedManyWithoutUserInput
-  receivers?: Prisma.ReceiverUncheckedCreateNestedManyWithoutUserInput
-}
-
-export type UserCreateOrConnectWithoutAdresseesInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutAdresseesInput, Prisma.UserUncheckedCreateWithoutAdresseesInput>
-}
-
-export type UserUpsertWithoutAdresseesInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutAdresseesInput, Prisma.UserUncheckedUpdateWithoutAdresseesInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutAdresseesInput, Prisma.UserUncheckedCreateWithoutAdresseesInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutAdresseesInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutAdresseesInput, Prisma.UserUncheckedUpdateWithoutAdresseesInput>
-}
-
-export type UserUpdateWithoutAdresseesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  senders?: Prisma.SenderUpdateManyWithoutUserNestedInput
-  receivers?: Prisma.ReceiverUpdateManyWithoutUserNestedInput
-}
-
-export type UserUncheckedUpdateWithoutAdresseesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  senders?: Prisma.SenderUncheckedUpdateManyWithoutUserNestedInput
-  receivers?: Prisma.ReceiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -593,15 +423,11 @@ export type UserUncheckedUpdateWithoutAdresseesInput = {
  */
 
 export type UserCountOutputType = {
-  senders: number
-  receivers: number
-  adressees: number
+  clients: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  senders?: boolean | UserCountOutputTypeCountSendersArgs
-  receivers?: boolean | UserCountOutputTypeCountReceiversArgs
-  adressees?: boolean | UserCountOutputTypeCountAdresseesArgs
+  clients?: boolean | UserCountOutputTypeCountClientsArgs
 }
 
 /**
@@ -617,22 +443,8 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountSendersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SenderWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountReceiversArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ReceiverWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountAdresseesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AdresseeWhereInput
+export type UserCountOutputTypeCountClientsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClientWhereInput
 }
 
 
@@ -643,9 +455,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   email?: boolean
   contact?: boolean
   role?: boolean
-  senders?: boolean | Prisma.User$sendersArgs<ExtArgs>
-  receivers?: boolean | Prisma.User$receiversArgs<ExtArgs>
-  adressees?: boolean | Prisma.User$adresseesArgs<ExtArgs>
+  clients?: boolean | Prisma.User$clientsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -678,9 +488,7 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "title" | "email" | "contact" | "role", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  senders?: boolean | Prisma.User$sendersArgs<ExtArgs>
-  receivers?: boolean | Prisma.User$receiversArgs<ExtArgs>
-  adressees?: boolean | Prisma.User$adresseesArgs<ExtArgs>
+  clients?: boolean | Prisma.User$clientsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -689,9 +497,7 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
-    senders: Prisma.$SenderPayload<ExtArgs>[]
-    receivers: Prisma.$ReceiverPayload<ExtArgs>[]
-    adressees: Prisma.$AdresseePayload<ExtArgs>[]
+    clients: Prisma.$ClientPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1094,9 +900,7 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  senders<T extends Prisma.User$sendersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sendersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SenderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  receivers<T extends Prisma.User$receiversArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receiversArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReceiverPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  adressees<T extends Prisma.User$adresseesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$adresseesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdresseePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  clients<T extends Prisma.User$clientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$clientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1525,75 +1329,27 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * User.senders
+ * User.clients
  */
-export type User$sendersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$clientsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Sender
+   * Select specific fields to fetch from the Client
    */
-  select?: Prisma.SenderSelect<ExtArgs> | null
+  select?: Prisma.ClientSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Sender
+   * Omit specific fields from the Client
    */
-  omit?: Prisma.SenderOmit<ExtArgs> | null
+  omit?: Prisma.ClientOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.SenderInclude<ExtArgs> | null
-  where?: Prisma.SenderWhereInput
-  orderBy?: Prisma.SenderOrderByWithRelationInput | Prisma.SenderOrderByWithRelationInput[]
-  cursor?: Prisma.SenderWhereUniqueInput
+  include?: Prisma.ClientInclude<ExtArgs> | null
+  where?: Prisma.ClientWhereInput
+  orderBy?: Prisma.ClientOrderByWithRelationInput | Prisma.ClientOrderByWithRelationInput[]
+  cursor?: Prisma.ClientWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.SenderScalarFieldEnum | Prisma.SenderScalarFieldEnum[]
-}
-
-/**
- * User.receivers
- */
-export type User$receiversArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Receiver
-   */
-  select?: Prisma.ReceiverSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Receiver
-   */
-  omit?: Prisma.ReceiverOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ReceiverInclude<ExtArgs> | null
-  where?: Prisma.ReceiverWhereInput
-  orderBy?: Prisma.ReceiverOrderByWithRelationInput | Prisma.ReceiverOrderByWithRelationInput[]
-  cursor?: Prisma.ReceiverWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ReceiverScalarFieldEnum | Prisma.ReceiverScalarFieldEnum[]
-}
-
-/**
- * User.adressees
- */
-export type User$adresseesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Adressee
-   */
-  select?: Prisma.AdresseeSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Adressee
-   */
-  omit?: Prisma.AdresseeOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AdresseeInclude<ExtArgs> | null
-  where?: Prisma.AdresseeWhereInput
-  orderBy?: Prisma.AdresseeOrderByWithRelationInput | Prisma.AdresseeOrderByWithRelationInput[]
-  cursor?: Prisma.AdresseeWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.AdresseeScalarFieldEnum | Prisma.AdresseeScalarFieldEnum[]
+  distinct?: Prisma.ClientScalarFieldEnum | Prisma.ClientScalarFieldEnum[]
 }
 
 /**

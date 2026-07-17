@@ -38,9 +38,9 @@ export type BlackMinutingMinAggregateOutputType = {
   id: string | null
   date: Date | null
   folio: number | null
-  actionofficer: string | null
+  actionOfficer: string | null
   actionTaken: string | null
-  passToofficer: string | null
+  passToOfficer: string | null
   documentId: string | null
 }
 
@@ -48,9 +48,9 @@ export type BlackMinutingMaxAggregateOutputType = {
   id: string | null
   date: Date | null
   folio: number | null
-  actionofficer: string | null
+  actionOfficer: string | null
   actionTaken: string | null
-  passToofficer: string | null
+  passToOfficer: string | null
   documentId: string | null
 }
 
@@ -58,9 +58,9 @@ export type BlackMinutingCountAggregateOutputType = {
   id: number
   date: number
   folio: number
-  actionofficer: number
+  actionOfficer: number
   actionTaken: number
-  passToofficer: number
+  passToOfficer: number
   documentId: number
   _all: number
 }
@@ -78,9 +78,9 @@ export type BlackMinutingMinAggregateInputType = {
   id?: true
   date?: true
   folio?: true
-  actionofficer?: true
+  actionOfficer?: true
   actionTaken?: true
-  passToofficer?: true
+  passToOfficer?: true
   documentId?: true
 }
 
@@ -88,9 +88,9 @@ export type BlackMinutingMaxAggregateInputType = {
   id?: true
   date?: true
   folio?: true
-  actionofficer?: true
+  actionOfficer?: true
   actionTaken?: true
-  passToofficer?: true
+  passToOfficer?: true
   documentId?: true
 }
 
@@ -98,9 +98,9 @@ export type BlackMinutingCountAggregateInputType = {
   id?: true
   date?: true
   folio?: true
-  actionofficer?: true
+  actionOfficer?: true
   actionTaken?: true
-  passToofficer?: true
+  passToOfficer?: true
   documentId?: true
   _all?: true
 }
@@ -195,9 +195,9 @@ export type BlackMinutingGroupByOutputType = {
   id: string
   date: Date
   folio: number
-  actionofficer: string
+  actionOfficer: string
   actionTaken: string
-  passToofficer: string
+  passToOfficer: string
   documentId: string | null
   _count: BlackMinutingCountAggregateOutputType | null
   _avg: BlackMinutingAvgAggregateOutputType | null
@@ -228,9 +228,9 @@ export type BlackMinutingWhereInput = {
   id?: Prisma.StringFilter<"BlackMinuting"> | string
   date?: Prisma.DateTimeFilter<"BlackMinuting"> | Date | string
   folio?: Prisma.IntFilter<"BlackMinuting"> | number
-  actionofficer?: Prisma.StringFilter<"BlackMinuting"> | string
+  actionOfficer?: Prisma.StringFilter<"BlackMinuting"> | string
   actionTaken?: Prisma.StringFilter<"BlackMinuting"> | string
-  passToofficer?: Prisma.StringFilter<"BlackMinuting"> | string
+  passToOfficer?: Prisma.StringFilter<"BlackMinuting"> | string
   documentId?: Prisma.StringNullableFilter<"BlackMinuting"> | string | null
   document?: Prisma.XOR<Prisma.DocumentNullableScalarRelationFilter, Prisma.DocumentWhereInput> | null
 }
@@ -239,9 +239,9 @@ export type BlackMinutingOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   date?: Prisma.SortOrder
   folio?: Prisma.SortOrder
-  actionofficer?: Prisma.SortOrder
+  actionOfficer?: Prisma.SortOrder
   actionTaken?: Prisma.SortOrder
-  passToofficer?: Prisma.SortOrder
+  passToOfficer?: Prisma.SortOrder
   documentId?: Prisma.SortOrderInput | Prisma.SortOrder
   document?: Prisma.DocumentOrderByWithRelationInput
 }
@@ -253,9 +253,9 @@ export type BlackMinutingWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.BlackMinutingWhereInput | Prisma.BlackMinutingWhereInput[]
   date?: Prisma.DateTimeFilter<"BlackMinuting"> | Date | string
   folio?: Prisma.IntFilter<"BlackMinuting"> | number
-  actionofficer?: Prisma.StringFilter<"BlackMinuting"> | string
+  actionOfficer?: Prisma.StringFilter<"BlackMinuting"> | string
   actionTaken?: Prisma.StringFilter<"BlackMinuting"> | string
-  passToofficer?: Prisma.StringFilter<"BlackMinuting"> | string
+  passToOfficer?: Prisma.StringFilter<"BlackMinuting"> | string
   documentId?: Prisma.StringNullableFilter<"BlackMinuting"> | string | null
   document?: Prisma.XOR<Prisma.DocumentNullableScalarRelationFilter, Prisma.DocumentWhereInput> | null
 }, "id">
@@ -264,9 +264,9 @@ export type BlackMinutingOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   date?: Prisma.SortOrder
   folio?: Prisma.SortOrder
-  actionofficer?: Prisma.SortOrder
+  actionOfficer?: Prisma.SortOrder
   actionTaken?: Prisma.SortOrder
-  passToofficer?: Prisma.SortOrder
+  passToOfficer?: Prisma.SortOrder
   documentId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.BlackMinutingCountOrderByAggregateInput
   _avg?: Prisma.BlackMinutingAvgOrderByAggregateInput
@@ -282,9 +282,9 @@ export type BlackMinutingScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"BlackMinuting"> | string
   date?: Prisma.DateTimeWithAggregatesFilter<"BlackMinuting"> | Date | string
   folio?: Prisma.IntWithAggregatesFilter<"BlackMinuting"> | number
-  actionofficer?: Prisma.StringWithAggregatesFilter<"BlackMinuting"> | string
+  actionOfficer?: Prisma.StringWithAggregatesFilter<"BlackMinuting"> | string
   actionTaken?: Prisma.StringWithAggregatesFilter<"BlackMinuting"> | string
-  passToofficer?: Prisma.StringWithAggregatesFilter<"BlackMinuting"> | string
+  passToOfficer?: Prisma.StringWithAggregatesFilter<"BlackMinuting"> | string
   documentId?: Prisma.StringNullableWithAggregatesFilter<"BlackMinuting"> | string | null
 }
 
@@ -292,9 +292,9 @@ export type BlackMinutingCreateInput = {
   id?: string
   date: Date | string
   folio: number
-  actionofficer: string
+  actionOfficer: string
   actionTaken: string
-  passToofficer: string
+  passToOfficer: string
   document?: Prisma.DocumentCreateNestedOneWithoutBlackMinutingsInput
 }
 
@@ -302,9 +302,9 @@ export type BlackMinutingUncheckedCreateInput = {
   id?: string
   date: Date | string
   folio: number
-  actionofficer: string
+  actionOfficer: string
   actionTaken: string
-  passToofficer: string
+  passToOfficer: string
   documentId?: string | null
 }
 
@@ -312,9 +312,9 @@ export type BlackMinutingUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folio?: Prisma.IntFieldUpdateOperationsInput | number
-  actionofficer?: Prisma.StringFieldUpdateOperationsInput | string
+  actionOfficer?: Prisma.StringFieldUpdateOperationsInput | string
   actionTaken?: Prisma.StringFieldUpdateOperationsInput | string
-  passToofficer?: Prisma.StringFieldUpdateOperationsInput | string
+  passToOfficer?: Prisma.StringFieldUpdateOperationsInput | string
   document?: Prisma.DocumentUpdateOneWithoutBlackMinutingsNestedInput
 }
 
@@ -322,9 +322,9 @@ export type BlackMinutingUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folio?: Prisma.IntFieldUpdateOperationsInput | number
-  actionofficer?: Prisma.StringFieldUpdateOperationsInput | string
+  actionOfficer?: Prisma.StringFieldUpdateOperationsInput | string
   actionTaken?: Prisma.StringFieldUpdateOperationsInput | string
-  passToofficer?: Prisma.StringFieldUpdateOperationsInput | string
+  passToOfficer?: Prisma.StringFieldUpdateOperationsInput | string
   documentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -332,9 +332,9 @@ export type BlackMinutingCreateManyInput = {
   id?: string
   date: Date | string
   folio: number
-  actionofficer: string
+  actionOfficer: string
   actionTaken: string
-  passToofficer: string
+  passToOfficer: string
   documentId?: string | null
 }
 
@@ -342,18 +342,18 @@ export type BlackMinutingUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folio?: Prisma.IntFieldUpdateOperationsInput | number
-  actionofficer?: Prisma.StringFieldUpdateOperationsInput | string
+  actionOfficer?: Prisma.StringFieldUpdateOperationsInput | string
   actionTaken?: Prisma.StringFieldUpdateOperationsInput | string
-  passToofficer?: Prisma.StringFieldUpdateOperationsInput | string
+  passToOfficer?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type BlackMinutingUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folio?: Prisma.IntFieldUpdateOperationsInput | number
-  actionofficer?: Prisma.StringFieldUpdateOperationsInput | string
+  actionOfficer?: Prisma.StringFieldUpdateOperationsInput | string
   actionTaken?: Prisma.StringFieldUpdateOperationsInput | string
-  passToofficer?: Prisma.StringFieldUpdateOperationsInput | string
+  passToOfficer?: Prisma.StringFieldUpdateOperationsInput | string
   documentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -371,9 +371,9 @@ export type BlackMinutingCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   date?: Prisma.SortOrder
   folio?: Prisma.SortOrder
-  actionofficer?: Prisma.SortOrder
+  actionOfficer?: Prisma.SortOrder
   actionTaken?: Prisma.SortOrder
-  passToofficer?: Prisma.SortOrder
+  passToOfficer?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
 }
 
@@ -385,9 +385,9 @@ export type BlackMinutingMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   date?: Prisma.SortOrder
   folio?: Prisma.SortOrder
-  actionofficer?: Prisma.SortOrder
+  actionOfficer?: Prisma.SortOrder
   actionTaken?: Prisma.SortOrder
-  passToofficer?: Prisma.SortOrder
+  passToOfficer?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
 }
 
@@ -395,9 +395,9 @@ export type BlackMinutingMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   date?: Prisma.SortOrder
   folio?: Prisma.SortOrder
-  actionofficer?: Prisma.SortOrder
+  actionOfficer?: Prisma.SortOrder
   actionTaken?: Prisma.SortOrder
-  passToofficer?: Prisma.SortOrder
+  passToOfficer?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
 }
 
@@ -459,18 +459,18 @@ export type BlackMinutingCreateWithoutDocumentInput = {
   id?: string
   date: Date | string
   folio: number
-  actionofficer: string
+  actionOfficer: string
   actionTaken: string
-  passToofficer: string
+  passToOfficer: string
 }
 
 export type BlackMinutingUncheckedCreateWithoutDocumentInput = {
   id?: string
   date: Date | string
   folio: number
-  actionofficer: string
+  actionOfficer: string
   actionTaken: string
-  passToofficer: string
+  passToOfficer: string
 }
 
 export type BlackMinutingCreateOrConnectWithoutDocumentInput = {
@@ -506,9 +506,9 @@ export type BlackMinutingScalarWhereInput = {
   id?: Prisma.StringFilter<"BlackMinuting"> | string
   date?: Prisma.DateTimeFilter<"BlackMinuting"> | Date | string
   folio?: Prisma.IntFilter<"BlackMinuting"> | number
-  actionofficer?: Prisma.StringFilter<"BlackMinuting"> | string
+  actionOfficer?: Prisma.StringFilter<"BlackMinuting"> | string
   actionTaken?: Prisma.StringFilter<"BlackMinuting"> | string
-  passToofficer?: Prisma.StringFilter<"BlackMinuting"> | string
+  passToOfficer?: Prisma.StringFilter<"BlackMinuting"> | string
   documentId?: Prisma.StringNullableFilter<"BlackMinuting"> | string | null
 }
 
@@ -516,36 +516,36 @@ export type BlackMinutingCreateManyDocumentInput = {
   id?: string
   date: Date | string
   folio: number
-  actionofficer: string
+  actionOfficer: string
   actionTaken: string
-  passToofficer: string
+  passToOfficer: string
 }
 
 export type BlackMinutingUpdateWithoutDocumentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folio?: Prisma.IntFieldUpdateOperationsInput | number
-  actionofficer?: Prisma.StringFieldUpdateOperationsInput | string
+  actionOfficer?: Prisma.StringFieldUpdateOperationsInput | string
   actionTaken?: Prisma.StringFieldUpdateOperationsInput | string
-  passToofficer?: Prisma.StringFieldUpdateOperationsInput | string
+  passToOfficer?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type BlackMinutingUncheckedUpdateWithoutDocumentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folio?: Prisma.IntFieldUpdateOperationsInput | number
-  actionofficer?: Prisma.StringFieldUpdateOperationsInput | string
+  actionOfficer?: Prisma.StringFieldUpdateOperationsInput | string
   actionTaken?: Prisma.StringFieldUpdateOperationsInput | string
-  passToofficer?: Prisma.StringFieldUpdateOperationsInput | string
+  passToOfficer?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type BlackMinutingUncheckedUpdateManyWithoutDocumentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folio?: Prisma.IntFieldUpdateOperationsInput | number
-  actionofficer?: Prisma.StringFieldUpdateOperationsInput | string
+  actionOfficer?: Prisma.StringFieldUpdateOperationsInput | string
   actionTaken?: Prisma.StringFieldUpdateOperationsInput | string
-  passToofficer?: Prisma.StringFieldUpdateOperationsInput | string
+  passToOfficer?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
@@ -554,9 +554,9 @@ export type BlackMinutingSelect<ExtArgs extends runtime.Types.Extensions.Interna
   id?: boolean
   date?: boolean
   folio?: boolean
-  actionofficer?: boolean
+  actionOfficer?: boolean
   actionTaken?: boolean
-  passToofficer?: boolean
+  passToOfficer?: boolean
   documentId?: boolean
   document?: boolean | Prisma.BlackMinuting$documentArgs<ExtArgs>
 }, ExtArgs["result"]["blackMinuting"]>
@@ -565,9 +565,9 @@ export type BlackMinutingSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   date?: boolean
   folio?: boolean
-  actionofficer?: boolean
+  actionOfficer?: boolean
   actionTaken?: boolean
-  passToofficer?: boolean
+  passToOfficer?: boolean
   documentId?: boolean
   document?: boolean | Prisma.BlackMinuting$documentArgs<ExtArgs>
 }, ExtArgs["result"]["blackMinuting"]>
@@ -576,9 +576,9 @@ export type BlackMinutingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   date?: boolean
   folio?: boolean
-  actionofficer?: boolean
+  actionOfficer?: boolean
   actionTaken?: boolean
-  passToofficer?: boolean
+  passToOfficer?: boolean
   documentId?: boolean
   document?: boolean | Prisma.BlackMinuting$documentArgs<ExtArgs>
 }, ExtArgs["result"]["blackMinuting"]>
@@ -587,13 +587,13 @@ export type BlackMinutingSelectScalar = {
   id?: boolean
   date?: boolean
   folio?: boolean
-  actionofficer?: boolean
+  actionOfficer?: boolean
   actionTaken?: boolean
-  passToofficer?: boolean
+  passToOfficer?: boolean
   documentId?: boolean
 }
 
-export type BlackMinutingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "date" | "folio" | "actionofficer" | "actionTaken" | "passToofficer" | "documentId", ExtArgs["result"]["blackMinuting"]>
+export type BlackMinutingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "date" | "folio" | "actionOfficer" | "actionTaken" | "passToOfficer" | "documentId", ExtArgs["result"]["blackMinuting"]>
 export type BlackMinutingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   document?: boolean | Prisma.BlackMinuting$documentArgs<ExtArgs>
 }
@@ -613,9 +613,9 @@ export type $BlackMinutingPayload<ExtArgs extends runtime.Types.Extensions.Inter
     id: string
     date: Date
     folio: number
-    actionofficer: string
+    actionOfficer: string
     actionTaken: string
-    passToofficer: string
+    passToOfficer: string
     documentId: string | null
   }, ExtArgs["result"]["blackMinuting"]>
   composites: {}
@@ -1044,9 +1044,9 @@ export interface BlackMinutingFieldRefs {
   readonly id: Prisma.FieldRef<"BlackMinuting", 'String'>
   readonly date: Prisma.FieldRef<"BlackMinuting", 'DateTime'>
   readonly folio: Prisma.FieldRef<"BlackMinuting", 'Int'>
-  readonly actionofficer: Prisma.FieldRef<"BlackMinuting", 'String'>
+  readonly actionOfficer: Prisma.FieldRef<"BlackMinuting", 'String'>
   readonly actionTaken: Prisma.FieldRef<"BlackMinuting", 'String'>
-  readonly passToofficer: Prisma.FieldRef<"BlackMinuting", 'String'>
+  readonly passToOfficer: Prisma.FieldRef<"BlackMinuting", 'String'>
   readonly documentId: Prisma.FieldRef<"BlackMinuting", 'String'>
 }
     

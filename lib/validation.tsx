@@ -1,4 +1,3 @@
-import { title } from "process";
 import { z } from "zod";
 import { Role } from "./generated/prisma/enums";
 
@@ -36,12 +35,12 @@ export type OriginatingOrganizationSchema = z.infer<
   typeof originatingOrganizationSchema
 >;
 
-export const adresseeSchema = z.object({
+export const addresseeSchema = z.object({
   id: z.string().optional(),
   user: userSchema,
   fileNumber: z.string().optional(),
 });
-export type AdresseeSchema = z.infer<typeof adresseeSchema>;
+export type AddresseeSchema = z.infer<typeof addresseeSchema>;
 
 export const blackMinutingsSchema = z.object({
   id: z.string().optional(),
@@ -59,8 +58,8 @@ export const documentSchema = z.object({
   dateOnLetter: z.date({ error: "Please choose the correct date on letter" }),
   dateReceived: z.date({ error: "Please choose the correct date received" }),
   originatingOrganization: originatingOrganizationSchema,
-  adressee: adresseeSchema,
-  issue: z.string().optional(),
+  addressee: addresseeSchema,
+  issue: z.string().nullish(),
   blackMinutings: z.array(blackMinutingsSchema).optional(),
 });
 export type DocumentSchema = z.infer<typeof documentSchema>;

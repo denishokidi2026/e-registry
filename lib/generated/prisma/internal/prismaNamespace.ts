@@ -385,9 +385,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
-  Sender: 'Sender',
-  Receiver: 'Receiver',
-  Adressee: 'Adressee',
+  Client: 'Client',
   Document: 'Document',
   BlackMinuting: 'BlackMinuting',
   OriginatingOrganization: 'OriginatingOrganization',
@@ -408,7 +406,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "sender" | "receiver" | "adressee" | "document" | "blackMinuting" | "originatingOrganization" | "incomingMail" | "outgoingMail"
+    modelProps: "user" | "client" | "document" | "blackMinuting" | "originatingOrganization" | "incomingMail" | "outgoingMail"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -486,225 +484,77 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    Sender: {
-      payload: Prisma.$SenderPayload<ExtArgs>
-      fields: Prisma.SenderFieldRefs
+    Client: {
+      payload: Prisma.$ClientPayload<ExtArgs>
+      fields: Prisma.ClientFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.SenderFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SenderPayload> | null
+          args: Prisma.ClientFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.SenderFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SenderPayload>
+          args: Prisma.ClientFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPayload>
         }
         findFirst: {
-          args: Prisma.SenderFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SenderPayload> | null
+          args: Prisma.ClientFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.SenderFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SenderPayload>
+          args: Prisma.ClientFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPayload>
         }
         findMany: {
-          args: Prisma.SenderFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SenderPayload>[]
+          args: Prisma.ClientFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPayload>[]
         }
         create: {
-          args: Prisma.SenderCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SenderPayload>
+          args: Prisma.ClientCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPayload>
         }
         createMany: {
-          args: Prisma.SenderCreateManyArgs<ExtArgs>
+          args: Prisma.ClientCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.SenderCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SenderPayload>[]
+          args: Prisma.ClientCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPayload>[]
         }
         delete: {
-          args: Prisma.SenderDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SenderPayload>
+          args: Prisma.ClientDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPayload>
         }
         update: {
-          args: Prisma.SenderUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SenderPayload>
+          args: Prisma.ClientUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPayload>
         }
         deleteMany: {
-          args: Prisma.SenderDeleteManyArgs<ExtArgs>
+          args: Prisma.ClientDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.SenderUpdateManyArgs<ExtArgs>
+          args: Prisma.ClientUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.SenderUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SenderPayload>[]
+          args: Prisma.ClientUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPayload>[]
         }
         upsert: {
-          args: Prisma.SenderUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SenderPayload>
+          args: Prisma.ClientUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPayload>
         }
         aggregate: {
-          args: Prisma.SenderAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateSender>
+          args: Prisma.ClientAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClient>
         }
         groupBy: {
-          args: Prisma.SenderGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SenderGroupByOutputType>[]
+          args: Prisma.ClientGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientGroupByOutputType>[]
         }
         count: {
-          args: Prisma.SenderCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SenderCountAggregateOutputType> | number
-        }
-      }
-    }
-    Receiver: {
-      payload: Prisma.$ReceiverPayload<ExtArgs>
-      fields: Prisma.ReceiverFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.ReceiverFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiverPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.ReceiverFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiverPayload>
-        }
-        findFirst: {
-          args: Prisma.ReceiverFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiverPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.ReceiverFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiverPayload>
-        }
-        findMany: {
-          args: Prisma.ReceiverFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiverPayload>[]
-        }
-        create: {
-          args: Prisma.ReceiverCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiverPayload>
-        }
-        createMany: {
-          args: Prisma.ReceiverCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.ReceiverCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiverPayload>[]
-        }
-        delete: {
-          args: Prisma.ReceiverDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiverPayload>
-        }
-        update: {
-          args: Prisma.ReceiverUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiverPayload>
-        }
-        deleteMany: {
-          args: Prisma.ReceiverDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.ReceiverUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.ReceiverUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiverPayload>[]
-        }
-        upsert: {
-          args: Prisma.ReceiverUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiverPayload>
-        }
-        aggregate: {
-          args: Prisma.ReceiverAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateReceiver>
-        }
-        groupBy: {
-          args: Prisma.ReceiverGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ReceiverGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.ReceiverCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ReceiverCountAggregateOutputType> | number
-        }
-      }
-    }
-    Adressee: {
-      payload: Prisma.$AdresseePayload<ExtArgs>
-      fields: Prisma.AdresseeFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.AdresseeFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdresseePayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.AdresseeFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdresseePayload>
-        }
-        findFirst: {
-          args: Prisma.AdresseeFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdresseePayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.AdresseeFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdresseePayload>
-        }
-        findMany: {
-          args: Prisma.AdresseeFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdresseePayload>[]
-        }
-        create: {
-          args: Prisma.AdresseeCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdresseePayload>
-        }
-        createMany: {
-          args: Prisma.AdresseeCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.AdresseeCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdresseePayload>[]
-        }
-        delete: {
-          args: Prisma.AdresseeDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdresseePayload>
-        }
-        update: {
-          args: Prisma.AdresseeUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdresseePayload>
-        }
-        deleteMany: {
-          args: Prisma.AdresseeDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.AdresseeUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.AdresseeUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdresseePayload>[]
-        }
-        upsert: {
-          args: Prisma.AdresseeUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdresseePayload>
-        }
-        aggregate: {
-          args: Prisma.AdresseeAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateAdressee>
-        }
-        groupBy: {
-          args: Prisma.AdresseeGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AdresseeGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.AdresseeCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AdresseeCountAggregateOutputType> | number
+          args: Prisma.ClientCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientCountAggregateOutputType> | number
         }
       }
     }
@@ -1129,29 +979,14 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
-export const SenderScalarFieldEnum = {
+export const ClientScalarFieldEnum = {
   id: 'id',
-  userId: 'userId'
+  userId: 'userId',
+  clientType: 'clientType',
+  fileNumber: 'fileNumber'
 } as const
 
-export type SenderScalarFieldEnum = (typeof SenderScalarFieldEnum)[keyof typeof SenderScalarFieldEnum]
-
-
-export const ReceiverScalarFieldEnum = {
-  id: 'id',
-  fileNumber: 'fileNumber',
-  userId: 'userId'
-} as const
-
-export type ReceiverScalarFieldEnum = (typeof ReceiverScalarFieldEnum)[keyof typeof ReceiverScalarFieldEnum]
-
-
-export const AdresseeScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId'
-} as const
-
-export type AdresseeScalarFieldEnum = (typeof AdresseeScalarFieldEnum)[keyof typeof AdresseeScalarFieldEnum]
+export type ClientScalarFieldEnum = (typeof ClientScalarFieldEnum)[keyof typeof ClientScalarFieldEnum]
 
 
 export const DocumentScalarFieldEnum = {
@@ -1161,8 +996,8 @@ export const DocumentScalarFieldEnum = {
   dateOnLetter: 'dateOnLetter',
   dateReceived: 'dateReceived',
   originatingOrganizationId: 'originatingOrganizationId',
-  isuue: 'isuue',
-  adresseeId: 'adresseeId'
+  issue: 'issue',
+  clientId: 'clientId'
 } as const
 
 export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
@@ -1172,9 +1007,9 @@ export const BlackMinutingScalarFieldEnum = {
   id: 'id',
   date: 'date',
   folio: 'folio',
-  actionofficer: 'actionofficer',
+  actionOfficer: 'actionOfficer',
   actionTaken: 'actionTaken',
-  passToofficer: 'passToofficer',
+  passToOfficer: 'passToOfficer',
   documentId: 'documentId'
 } as const
 
@@ -1184,7 +1019,7 @@ export type BlackMinutingScalarFieldEnum = (typeof BlackMinutingScalarFieldEnum)
 export const OriginatingOrganizationScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  postalAdress: 'postalAdress',
+  postalAddress: 'postalAddress',
   email: 'email',
   contact: 'contact'
 } as const
@@ -1271,6 +1106,20 @@ export type EnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'Role[]'
  */
 export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ClientType'
+ */
+export type EnumClientTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClientType'>
+    
+
+
+/**
+ * Reference to a field of type 'ClientType[]'
+ */
+export type ListEnumClientTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClientType[]'>
     
 
 
@@ -1426,9 +1275,7 @@ export type PrismaClientOptions = ({
 }
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
-  sender?: Prisma.SenderOmit
-  receiver?: Prisma.ReceiverOmit
-  adressee?: Prisma.AdresseeOmit
+  client?: Prisma.ClientOmit
   document?: Prisma.DocumentOmit
   blackMinuting?: Prisma.BlackMinutingOmit
   originatingOrganization?: Prisma.OriginatingOrganizationOmit
