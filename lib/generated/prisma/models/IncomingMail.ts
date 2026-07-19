@@ -31,6 +31,7 @@ export type IncomingMailMinAggregateOutputType = {
   senderId: string | null
   receiverId: string | null
   documentId: string | null
+  dispatched: boolean | null
 }
 
 export type IncomingMailMaxAggregateOutputType = {
@@ -40,6 +41,7 @@ export type IncomingMailMaxAggregateOutputType = {
   senderId: string | null
   receiverId: string | null
   documentId: string | null
+  dispatched: boolean | null
 }
 
 export type IncomingMailCountAggregateOutputType = {
@@ -49,6 +51,7 @@ export type IncomingMailCountAggregateOutputType = {
   senderId: number
   receiverId: number
   documentId: number
+  dispatched: number
   _all: number
 }
 
@@ -60,6 +63,7 @@ export type IncomingMailMinAggregateInputType = {
   senderId?: true
   receiverId?: true
   documentId?: true
+  dispatched?: true
 }
 
 export type IncomingMailMaxAggregateInputType = {
@@ -69,6 +73,7 @@ export type IncomingMailMaxAggregateInputType = {
   senderId?: true
   receiverId?: true
   documentId?: true
+  dispatched?: true
 }
 
 export type IncomingMailCountAggregateInputType = {
@@ -78,6 +83,7 @@ export type IncomingMailCountAggregateInputType = {
   senderId?: true
   receiverId?: true
   documentId?: true
+  dispatched?: true
   _all?: true
 }
 
@@ -160,6 +166,7 @@ export type IncomingMailGroupByOutputType = {
   senderId: string
   receiverId: string
   documentId: string
+  dispatched: boolean
   _count: IncomingMailCountAggregateOutputType | null
   _min: IncomingMailMinAggregateOutputType | null
   _max: IncomingMailMaxAggregateOutputType | null
@@ -190,6 +197,7 @@ export type IncomingMailWhereInput = {
   senderId?: Prisma.StringFilter<"IncomingMail"> | string
   receiverId?: Prisma.StringFilter<"IncomingMail"> | string
   documentId?: Prisma.StringFilter<"IncomingMail"> | string
+  dispatched?: Prisma.BoolFilter<"IncomingMail"> | boolean
   sender?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   receiver?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   document?: Prisma.XOR<Prisma.DocumentScalarRelationFilter, Prisma.DocumentWhereInput>
@@ -202,6 +210,7 @@ export type IncomingMailOrderByWithRelationInput = {
   senderId?: Prisma.SortOrder
   receiverId?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
+  dispatched?: Prisma.SortOrder
   sender?: Prisma.ClientOrderByWithRelationInput
   receiver?: Prisma.ClientOrderByWithRelationInput
   document?: Prisma.DocumentOrderByWithRelationInput
@@ -217,6 +226,7 @@ export type IncomingMailWhereUniqueInput = Prisma.AtLeast<{
   senderId?: Prisma.StringFilter<"IncomingMail"> | string
   receiverId?: Prisma.StringFilter<"IncomingMail"> | string
   documentId?: Prisma.StringFilter<"IncomingMail"> | string
+  dispatched?: Prisma.BoolFilter<"IncomingMail"> | boolean
   sender?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   receiver?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   document?: Prisma.XOR<Prisma.DocumentScalarRelationFilter, Prisma.DocumentWhereInput>
@@ -229,6 +239,7 @@ export type IncomingMailOrderByWithAggregationInput = {
   senderId?: Prisma.SortOrder
   receiverId?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
+  dispatched?: Prisma.SortOrder
   _count?: Prisma.IncomingMailCountOrderByAggregateInput
   _max?: Prisma.IncomingMailMaxOrderByAggregateInput
   _min?: Prisma.IncomingMailMinOrderByAggregateInput
@@ -244,12 +255,14 @@ export type IncomingMailScalarWhereWithAggregatesInput = {
   senderId?: Prisma.StringWithAggregatesFilter<"IncomingMail"> | string
   receiverId?: Prisma.StringWithAggregatesFilter<"IncomingMail"> | string
   documentId?: Prisma.StringWithAggregatesFilter<"IncomingMail"> | string
+  dispatched?: Prisma.BoolWithAggregatesFilter<"IncomingMail"> | boolean
 }
 
 export type IncomingMailCreateInput = {
   id?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  dispatched?: boolean
   sender: Prisma.ClientCreateNestedOneWithoutSenderIncomingMailsInput
   receiver: Prisma.ClientCreateNestedOneWithoutReceiverIncomingMailsInput
   document: Prisma.DocumentCreateNestedOneWithoutIncomingMailsInput
@@ -262,12 +275,14 @@ export type IncomingMailUncheckedCreateInput = {
   senderId: string
   receiverId: string
   documentId: string
+  dispatched?: boolean
 }
 
 export type IncomingMailUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dispatched?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sender?: Prisma.ClientUpdateOneRequiredWithoutSenderIncomingMailsNestedInput
   receiver?: Prisma.ClientUpdateOneRequiredWithoutReceiverIncomingMailsNestedInput
   document?: Prisma.DocumentUpdateOneRequiredWithoutIncomingMailsNestedInput
@@ -280,6 +295,7 @@ export type IncomingMailUncheckedUpdateInput = {
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
   receiverId?: Prisma.StringFieldUpdateOperationsInput | string
   documentId?: Prisma.StringFieldUpdateOperationsInput | string
+  dispatched?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type IncomingMailCreateManyInput = {
@@ -289,12 +305,14 @@ export type IncomingMailCreateManyInput = {
   senderId: string
   receiverId: string
   documentId: string
+  dispatched?: boolean
 }
 
 export type IncomingMailUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dispatched?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type IncomingMailUncheckedUpdateManyInput = {
@@ -304,6 +322,7 @@ export type IncomingMailUncheckedUpdateManyInput = {
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
   receiverId?: Prisma.StringFieldUpdateOperationsInput | string
   documentId?: Prisma.StringFieldUpdateOperationsInput | string
+  dispatched?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type IncomingMailListRelationFilter = {
@@ -323,6 +342,7 @@ export type IncomingMailCountOrderByAggregateInput = {
   senderId?: Prisma.SortOrder
   receiverId?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
+  dispatched?: Prisma.SortOrder
 }
 
 export type IncomingMailMaxOrderByAggregateInput = {
@@ -332,6 +352,7 @@ export type IncomingMailMaxOrderByAggregateInput = {
   senderId?: Prisma.SortOrder
   receiverId?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
+  dispatched?: Prisma.SortOrder
 }
 
 export type IncomingMailMinOrderByAggregateInput = {
@@ -341,6 +362,7 @@ export type IncomingMailMinOrderByAggregateInput = {
   senderId?: Prisma.SortOrder
   receiverId?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
+  dispatched?: Prisma.SortOrder
 }
 
 export type IncomingMailCreateNestedManyWithoutSenderInput = {
@@ -469,10 +491,15 @@ export type IncomingMailUncheckedUpdateManyWithoutDocumentNestedInput = {
   deleteMany?: Prisma.IncomingMailScalarWhereInput | Prisma.IncomingMailScalarWhereInput[]
 }
 
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
 export type IncomingMailCreateWithoutSenderInput = {
   id?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  dispatched?: boolean
   receiver: Prisma.ClientCreateNestedOneWithoutReceiverIncomingMailsInput
   document: Prisma.DocumentCreateNestedOneWithoutIncomingMailsInput
 }
@@ -483,6 +510,7 @@ export type IncomingMailUncheckedCreateWithoutSenderInput = {
   updatedAt?: Date | string
   receiverId: string
   documentId: string
+  dispatched?: boolean
 }
 
 export type IncomingMailCreateOrConnectWithoutSenderInput = {
@@ -499,6 +527,7 @@ export type IncomingMailCreateWithoutReceiverInput = {
   id?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  dispatched?: boolean
   sender: Prisma.ClientCreateNestedOneWithoutSenderIncomingMailsInput
   document: Prisma.DocumentCreateNestedOneWithoutIncomingMailsInput
 }
@@ -509,6 +538,7 @@ export type IncomingMailUncheckedCreateWithoutReceiverInput = {
   updatedAt?: Date | string
   senderId: string
   documentId: string
+  dispatched?: boolean
 }
 
 export type IncomingMailCreateOrConnectWithoutReceiverInput = {
@@ -547,6 +577,7 @@ export type IncomingMailScalarWhereInput = {
   senderId?: Prisma.StringFilter<"IncomingMail"> | string
   receiverId?: Prisma.StringFilter<"IncomingMail"> | string
   documentId?: Prisma.StringFilter<"IncomingMail"> | string
+  dispatched?: Prisma.BoolFilter<"IncomingMail"> | boolean
 }
 
 export type IncomingMailUpsertWithWhereUniqueWithoutReceiverInput = {
@@ -569,6 +600,7 @@ export type IncomingMailCreateWithoutDocumentInput = {
   id?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  dispatched?: boolean
   sender: Prisma.ClientCreateNestedOneWithoutSenderIncomingMailsInput
   receiver: Prisma.ClientCreateNestedOneWithoutReceiverIncomingMailsInput
 }
@@ -579,6 +611,7 @@ export type IncomingMailUncheckedCreateWithoutDocumentInput = {
   updatedAt?: Date | string
   senderId: string
   receiverId: string
+  dispatched?: boolean
 }
 
 export type IncomingMailCreateOrConnectWithoutDocumentInput = {
@@ -613,6 +646,7 @@ export type IncomingMailCreateManySenderInput = {
   updatedAt?: Date | string
   receiverId: string
   documentId: string
+  dispatched?: boolean
 }
 
 export type IncomingMailCreateManyReceiverInput = {
@@ -621,12 +655,14 @@ export type IncomingMailCreateManyReceiverInput = {
   updatedAt?: Date | string
   senderId: string
   documentId: string
+  dispatched?: boolean
 }
 
 export type IncomingMailUpdateWithoutSenderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dispatched?: Prisma.BoolFieldUpdateOperationsInput | boolean
   receiver?: Prisma.ClientUpdateOneRequiredWithoutReceiverIncomingMailsNestedInput
   document?: Prisma.DocumentUpdateOneRequiredWithoutIncomingMailsNestedInput
 }
@@ -637,6 +673,7 @@ export type IncomingMailUncheckedUpdateWithoutSenderInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receiverId?: Prisma.StringFieldUpdateOperationsInput | string
   documentId?: Prisma.StringFieldUpdateOperationsInput | string
+  dispatched?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type IncomingMailUncheckedUpdateManyWithoutSenderInput = {
@@ -645,12 +682,14 @@ export type IncomingMailUncheckedUpdateManyWithoutSenderInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receiverId?: Prisma.StringFieldUpdateOperationsInput | string
   documentId?: Prisma.StringFieldUpdateOperationsInput | string
+  dispatched?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type IncomingMailUpdateWithoutReceiverInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dispatched?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sender?: Prisma.ClientUpdateOneRequiredWithoutSenderIncomingMailsNestedInput
   document?: Prisma.DocumentUpdateOneRequiredWithoutIncomingMailsNestedInput
 }
@@ -661,6 +700,7 @@ export type IncomingMailUncheckedUpdateWithoutReceiverInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
   documentId?: Prisma.StringFieldUpdateOperationsInput | string
+  dispatched?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type IncomingMailUncheckedUpdateManyWithoutReceiverInput = {
@@ -669,6 +709,7 @@ export type IncomingMailUncheckedUpdateManyWithoutReceiverInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
   documentId?: Prisma.StringFieldUpdateOperationsInput | string
+  dispatched?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type IncomingMailCreateManyDocumentInput = {
@@ -677,12 +718,14 @@ export type IncomingMailCreateManyDocumentInput = {
   updatedAt?: Date | string
   senderId: string
   receiverId: string
+  dispatched?: boolean
 }
 
 export type IncomingMailUpdateWithoutDocumentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dispatched?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sender?: Prisma.ClientUpdateOneRequiredWithoutSenderIncomingMailsNestedInput
   receiver?: Prisma.ClientUpdateOneRequiredWithoutReceiverIncomingMailsNestedInput
 }
@@ -693,6 +736,7 @@ export type IncomingMailUncheckedUpdateWithoutDocumentInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
   receiverId?: Prisma.StringFieldUpdateOperationsInput | string
+  dispatched?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type IncomingMailUncheckedUpdateManyWithoutDocumentInput = {
@@ -701,6 +745,7 @@ export type IncomingMailUncheckedUpdateManyWithoutDocumentInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
   receiverId?: Prisma.StringFieldUpdateOperationsInput | string
+  dispatched?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -712,6 +757,7 @@ export type IncomingMailSelect<ExtArgs extends runtime.Types.Extensions.Internal
   senderId?: boolean
   receiverId?: boolean
   documentId?: boolean
+  dispatched?: boolean
   sender?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   receiver?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   document?: boolean | Prisma.DocumentDefaultArgs<ExtArgs>
@@ -724,6 +770,7 @@ export type IncomingMailSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   senderId?: boolean
   receiverId?: boolean
   documentId?: boolean
+  dispatched?: boolean
   sender?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   receiver?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   document?: boolean | Prisma.DocumentDefaultArgs<ExtArgs>
@@ -736,6 +783,7 @@ export type IncomingMailSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   senderId?: boolean
   receiverId?: boolean
   documentId?: boolean
+  dispatched?: boolean
   sender?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   receiver?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   document?: boolean | Prisma.DocumentDefaultArgs<ExtArgs>
@@ -748,9 +796,10 @@ export type IncomingMailSelectScalar = {
   senderId?: boolean
   receiverId?: boolean
   documentId?: boolean
+  dispatched?: boolean
 }
 
-export type IncomingMailOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "senderId" | "receiverId" | "documentId", ExtArgs["result"]["incomingMail"]>
+export type IncomingMailOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "senderId" | "receiverId" | "documentId" | "dispatched", ExtArgs["result"]["incomingMail"]>
 export type IncomingMailInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sender?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   receiver?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
@@ -781,6 +830,7 @@ export type $IncomingMailPayload<ExtArgs extends runtime.Types.Extensions.Intern
     senderId: string
     receiverId: string
     documentId: string
+    dispatched: boolean
   }, ExtArgs["result"]["incomingMail"]>
   composites: {}
 }
@@ -1213,6 +1263,7 @@ export interface IncomingMailFieldRefs {
   readonly senderId: Prisma.FieldRef<"IncomingMail", 'String'>
   readonly receiverId: Prisma.FieldRef<"IncomingMail", 'String'>
   readonly documentId: Prisma.FieldRef<"IncomingMail", 'String'>
+  readonly dispatched: Prisma.FieldRef<"IncomingMail", 'Boolean'>
 }
     
 

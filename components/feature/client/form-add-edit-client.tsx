@@ -20,18 +20,18 @@ import { ClientData } from "@/lib/types";
 import { clientSchema, ClientSchema } from "@/lib/validation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { useUpsertSenderMutation } from "./mutation";
+import { useUpsertClientMutation } from "./mutation";
 
 interface Props {
-  sender?: ClientData;
+  client?: ClientData;
   showFileNumber?: boolean;
   clientType: ClientType;
 
   open: boolean;
   setOpen: (open: boolean) => void;
 }
-export default function FormAddEditSender({
-  sender,
+export default function FormAddEditClient({
+  client,
   showFileNumber,
   open,
   setOpen,
@@ -40,12 +40,21 @@ export default function FormAddEditSender({
   const form = useForm<ClientSchema>({
     resolver: zodResolver(clientSchema),
     values: {
-      id: sender?.id || "",
-      user: sender?.user!,
+      id: client?.id || "",
+      user: {
+        id: client?.user.id || "",
+        role: client?.user.role || "USER",
+        name: client?.user.name || "",
+        title: client?.user.title || "",
+        contact: client?.user.contact || "",
+        email: client?.user.email || "",
+      }!,
+      clientType: client?.clientType || clientType,
+      fileNumber: client?.fileNumber || "",
     },
   });
 
-  const { mutate, isPending } = useUpsertSenderMutation();
+  const { mutate, isPending } = useUpsertClientMutation();
   function submitForm(data: ClientSchema) {
     mutate(data, {
       onSuccess: () => setOpen(false),
@@ -57,18 +66,19 @@ export default function FormAddEditSender({
       <SheetContent side="right">
         <SheetHeader>
           <SheetTitle className={"capitalize"}>
-            {sender ? `Update ${clientType}` : `Create a new ${clientType}`}
+            {client ? `Update ${clientType}` : `Create a new ${clientType}`}
           </SheetTitle>
         </SheetHeader>
         <div className="h-svh px-4">
           <Form {...form}>
+            {/* <pre>{JSON.stringify(form.formState.errors, null, 2)}</pre> */}
             <form
               onSubmit={form.handleSubmit(submitForm)}
               className="space-y-4"
             >
               <FormField
                 control={form.control}
-                name={"user.title"}
+                name={"user.name"}
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Name</FormLabel>
@@ -149,7 +159,7 @@ export default function FormAddEditSender({
                   loading={isPending}
                   onClick={form.handleSubmit(submitForm)}
                 >
-                  {sender ? "Update sender" : "Create sender"}
+                  {client ? "Update sender" : "Create sender"}
                 </LoadingButton>
               </FormFooter>
             </form>

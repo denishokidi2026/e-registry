@@ -5,16 +5,16 @@ import { ClientData } from "@/lib/types";
 import { ClientType } from "@/lib/generated/prisma/enums";
 import { useState } from "react";
 import { Button, ButtonProps } from "../../ui/button";
-import FormAddEditSender from "./form-add-edit-sender";
+import FormAddEditClient from "./form-add-edit-client";
 
 interface Props extends ButtonProps {
-  sender?: ClientData;
+  client?: ClientData;
   showFileNumber?: boolean;
   clientType: ClientType;
 }
 
 export default function ButtonAddEditClient({
-  sender,
+  client,
   showFileNumber,
   clientType,
   ...props
@@ -25,14 +25,14 @@ export default function ButtonAddEditClient({
     <>
       <Button
         type="button"
-        title={sender ? `Update ${clientType}` : `Create a new ${clientType}`}
+        title={client ? `Update ${clientType}` : `Create a new ${clientType}`}
         onClick={() => setOpen(true)}
         {...props}
       />
-      <FormAddEditSender
+      <FormAddEditClient
         open={open}
         setOpen={setOpen}
-        sender={sender}
+        client={client}
         showFileNumber={showFileNumber}
         clientType={clientType}
       />

@@ -1033,7 +1033,8 @@ export const IncomingMailScalarFieldEnum = {
   updatedAt: 'updatedAt',
   senderId: 'senderId',
   receiverId: 'receiverId',
-  documentId: 'documentId'
+  documentId: 'documentId',
+  dispatched: 'dispatched'
 } as const
 
 export type IncomingMailScalarFieldEnum = (typeof IncomingMailScalarFieldEnum)[keyof typeof IncomingMailScalarFieldEnum]
@@ -1045,7 +1046,8 @@ export const OutgoingMailScalarFieldEnum = {
   updatedAt: 'updatedAt',
   senderId: 'senderId',
   receiverId: 'receiverId',
-  documentId: 'documentId'
+  documentId: 'documentId',
+  dispatched: 'dispatched'
 } as const
 
 export type OutgoingMailScalarFieldEnum = (typeof OutgoingMailScalarFieldEnum)[keyof typeof OutgoingMailScalarFieldEnum]
@@ -1148,6 +1150,13 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 

@@ -1,8 +1,8 @@
-import ButtonAddEditClient from "@/components/feature/sender/button-add-edit-client";
+import ButtonAddEditClient from "@/components/feature/client/button-add-edit-client";
 import {
   ChosenClientCommandItem,
   CommandItemClient,
-} from "@/components/feature/sender/chosen-client-command-item";
+} from "@/components/feature/client/chosen-client-command-item";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -35,7 +35,7 @@ import {
   FieldValues,
   UseFormReturn,
 } from "react-hook-form";
-import { getAllClients } from "./incoming-mail/action";
+import { getAllClients } from "./client/action";
 
 interface Props<T extends FieldValues> {
   form: UseFormReturn<T>;
@@ -54,7 +54,7 @@ export default function FieldClient<T extends FieldValues>({
 }: Props<T>) {
   const [open, setOpen] = useState(false);
 
-  const { status, data: allSenders } = useQuery({
+  const { status, data: allClients } = useQuery({
     queryKey: ["all-clients"],
     queryFn: getAllClients,
   });
@@ -87,28 +87,31 @@ export default function FieldClient<T extends FieldValues>({
             <FormLabel className="capitalize">{title || "Sender"}</FormLabel>
           </div>
           <Popover open={open} onOpenChange={setOpen}>
-            <PopoverTrigger>
-              <FormControl>
-                <Button
-                  variant="outline"
-                  role="combobox"
-                  type="button"
-                  aria-expanded={open}
-                  className="w-full justify-between"
-                >
-                  {field.value ? (
-                    <ChosenClientCommandItem
-                      client={allSenders.find(
-                        (user) => user.id === field.value.id,
-                      )}
-                    />
-                  ) : (
-                    `Choose ${title}...`
-                  )}
-                  <ChevronsUpDownIcon className="opacity-50" />
-                </Button>
-              </FormControl>
-            </PopoverTrigger>
+            <PopoverTrigger
+              render={
+                <FormControl>
+                  <Button
+                    variant="outline"
+                    role="combobox"
+                    type="button"
+                    aria-expanded={open}
+                    className="w-full justify-between"
+                  >
+                    {field.value.id ? (
+                      <ChosenClientCommandItem
+                        client={allClients.find(
+                          (client) => client.id === field.value.id,
+                        )}
+                      />
+                    ) : (
+                      `Choose ${title}...`
+                    )}
+                    <ChevronsUpDownIcon className="opacity-50" />
+                  </Button>
+                </FormControl>
+              }
+            />
+
             <PopoverContent className="w-fit  p-0">
               <Command>
                 <CommandInput
@@ -126,7 +129,7 @@ export default function FieldClient<T extends FieldValues>({
                     </ButtonAddEditClient>
                   </CommandEmpty>
                   <CommandGroup>
-                    {allSenders.map((sender) => {
+                    {allClients.map((sender) => {
                       // eslint-disable-next-line @typescript-eslint/no-unused-vars
                       const { id, ...shreddedSender } = sender;
                       const value = (

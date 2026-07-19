@@ -1,8 +1,8 @@
-import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
+  return twMerge(clsx(inputs));
 }
 
 export function getColorsFromText(text: string) {
@@ -29,3 +29,31 @@ export const getNameInitials = (name: string) => {
     .join("");
   return initials.toUpperCase();
 };
+
+export function getZodErrors(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  errors: Record<string, any>,
+  prefix = "",
+): Array<{ field: string; message: string }> {
+  return Object.entries(errors).flatMap(([key, value]) => {
+    const field = prefix ? `${prefix}.${key}` : key;
+
+    if (value?.message) {
+      return [{ field, message: value.message }];
+    }
+
+    if (value && typeof value === "object") {
+      return getZodErrors(value, field);
+    }
+
+    return [];
+  });
+}
+
+// should produce values like 1000 as 1k
+export function formatNumber(n: number, shouldNotCompact?: boolean): string {
+  return Intl.NumberFormat("en-US", {
+    notation: shouldNotCompact ? "standard" : "compact",
+    maximumFractionDigits: 1,
+  }).format(n);
+}

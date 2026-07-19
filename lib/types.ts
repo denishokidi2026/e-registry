@@ -1,11 +1,16 @@
 import { Prisma } from "./generated/prisma/client";
 
+export const documentDataInclude = {
+  originatingOrganization: true,
+  addressee: { include: { user: true } },
+} satisfies Prisma.DocumentInclude;
+export type DocumentData = Prisma.DocumentGetPayload<{
+  include: typeof documentDataInclude;
+}>;
+
 export const incomingMailDataInclude = {
   document: {
-    include: {
-      originatingOrganization: true,
-      addressee: { include: { user: true } },
-    },
+    include: documentDataInclude,
   },
   sender: { include: { user: true } },
   receiver: { include: { user: true } },
@@ -25,3 +30,9 @@ export const clientDataInclude = {
 export type ClientData = Prisma.ClientGetPayload<{
   include: typeof clientDataInclude;
 }>;
+
+export interface MailHeaderSection {
+  completedDispatch: number;
+  pendingDispatch: number;
+  allMails: number;
+}

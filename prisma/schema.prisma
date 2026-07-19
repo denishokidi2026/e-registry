@@ -94,6 +94,7 @@ model IncomingMail {
   receiverId String
   document   Document @relation(fields: [documentId], references: [id])
   documentId String
+  dispatched Boolean  @default(false)
 }
 
 model OutgoingMail {
@@ -106,4 +107,5 @@ model OutgoingMail {
   receiverId String
   document   Document @relation(fields: [documentId], references: [id])
   documentId String
+  dispatched Boolean  @default(false)
 }

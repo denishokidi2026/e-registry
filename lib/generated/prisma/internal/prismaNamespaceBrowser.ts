@@ -142,7 +142,8 @@ export const IncomingMailScalarFieldEnum = {
   updatedAt: 'updatedAt',
   senderId: 'senderId',
   receiverId: 'receiverId',
-  documentId: 'documentId'
+  documentId: 'documentId',
+  dispatched: 'dispatched'
 } as const
 
 export type IncomingMailScalarFieldEnum = (typeof IncomingMailScalarFieldEnum)[keyof typeof IncomingMailScalarFieldEnum]
@@ -154,7 +155,8 @@ export const OutgoingMailScalarFieldEnum = {
   updatedAt: 'updatedAt',
   senderId: 'senderId',
   receiverId: 'receiverId',
-  documentId: 'documentId'
+  documentId: 'documentId',
+  dispatched: 'dispatched'
 } as const
 
 export type OutgoingMailScalarFieldEnum = (typeof OutgoingMailScalarFieldEnum)[keyof typeof OutgoingMailScalarFieldEnum]

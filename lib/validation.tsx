@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Role } from "./generated/prisma/enums";
+import { ClientType, Role } from "./generated/prisma/enums";
 
 export const userSchema = z.object({
   id: z.string().optional(),
@@ -15,6 +15,7 @@ export const clientSchema = z.object({
   id: z.string().optional(),
   user: userSchema,
   fileNumber: z.string().optional(),
+  clientType: z.enum(ClientType),
 });
 export type ClientSchema = z.infer<typeof clientSchema>;
 
@@ -28,13 +29,6 @@ export const originatingOrganizationSchema = z.object({
 export type OriginatingOrganizationSchema = z.infer<
   typeof originatingOrganizationSchema
 >;
-
-export const addresseeSchema = z.object({
-  id: z.string().optional(),
-  user: userSchema,
-  fileNumber: z.string().optional(),
-});
-export type AddresseeSchema = z.infer<typeof addresseeSchema>;
 
 export const blackMinutingsSchema = z.object({
   id: z.string().optional(),
@@ -52,7 +46,7 @@ export const documentSchema = z.object({
   dateOnLetter: z.date({ error: "Please choose the correct date on letter" }),
   dateReceived: z.date({ error: "Please choose the correct date received" }),
   originatingOrganization: originatingOrganizationSchema,
-  addressee: addresseeSchema.optional(),
+  addressee: clientSchema.optional(),
   issue: z.string().nullish(),
   blackMinutings: z.array(blackMinutingsSchema).optional(),
 });
@@ -63,6 +57,7 @@ export const incomingMailSchema = z.object({
   sender: clientSchema,
   receiver: clientSchema,
   document: documentSchema,
+  dispatched: z.boolean(),
 });
 export type IncomingMailSchema = z.infer<typeof incomingMailSchema>;
 
@@ -71,5 +66,6 @@ export const outgoingMailSchema = z.object({
   sender: clientSchema,
   receiver: clientSchema,
   document: documentSchema,
+  dispatched: z.boolean(),
 });
 export type OutgoingMailSchema = z.infer<typeof outgoingMailSchema>;

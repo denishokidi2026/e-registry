@@ -1,4 +1,5 @@
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardDescription,
@@ -13,29 +14,37 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { PlusIcon } from "lucide-react";
-import ButtonAddEditForm from "../../components/feature/incoming-mail/button-add-edit-form";
+import Link from "next/link";
+import { prisma } from "../../lib/prisma";
 
-export default function Page() {
+export default async function Page() {
+  const users = await prisma.user.findMany();
+
   return (
     <div className="flex flex-col gap-6">
       <div className=" grid grid-cols-2 gap-3">
         <Card>
           <CardHeader>
-            <CardTitle>Completed</CardTitle>
-            <CardDescription>20</CardDescription>
+            <CardTitle>56</CardTitle>
+            <CardDescription>Incoming Mails</CardDescription>
           </CardHeader>
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Pending</CardTitle>
-            <CardDescription>5</CardDescription>
+            <CardTitle>56</CardTitle>
+            <CardDescription>Outgoing Mails</CardDescription>
           </CardHeader>
         </Card>
       </div>
-      <ButtonAddEditForm>
-        <PlusIcon className="inline" /> Incoming Mail
-      </ButtonAddEditForm>
+      <div className="grid grid-cols-2 gap-3 ">
+        <Link href="/incoming-mail" className={buttonVariants()}>
+          Incoming Mails
+        </Link>
+        <Link href="/outgoing-mail" className={buttonVariants()}>
+          Outgoing Mails
+        </Link>
+      </div>
+      <h1>Table showing Pending Mails</h1>
       <Table className="border">
         <TableHeader>
           <TableRow className="bg-gray-100 *:border">
