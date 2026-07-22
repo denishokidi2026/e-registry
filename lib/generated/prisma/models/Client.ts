@@ -28,21 +28,18 @@ export type ClientMinAggregateOutputType = {
   id: string | null
   userId: string | null
   clientType: $Enums.ClientType | null
-  fileNumber: string | null
 }
 
 export type ClientMaxAggregateOutputType = {
   id: string | null
   userId: string | null
   clientType: $Enums.ClientType | null
-  fileNumber: string | null
 }
 
 export type ClientCountAggregateOutputType = {
   id: number
   userId: number
   clientType: number
-  fileNumber: number
   _all: number
 }
 
@@ -51,21 +48,18 @@ export type ClientMinAggregateInputType = {
   id?: true
   userId?: true
   clientType?: true
-  fileNumber?: true
 }
 
 export type ClientMaxAggregateInputType = {
   id?: true
   userId?: true
   clientType?: true
-  fileNumber?: true
 }
 
 export type ClientCountAggregateInputType = {
   id?: true
   userId?: true
   clientType?: true
-  fileNumber?: true
   _all?: true
 }
 
@@ -145,7 +139,6 @@ export type ClientGroupByOutputType = {
   id: string
   userId: string
   clientType: $Enums.ClientType
-  fileNumber: string | null
   _count: ClientCountAggregateOutputType | null
   _min: ClientMinAggregateOutputType | null
   _max: ClientMaxAggregateOutputType | null
@@ -173,12 +166,12 @@ export type ClientWhereInput = {
   id?: Prisma.StringFilter<"Client"> | string
   userId?: Prisma.StringFilter<"Client"> | string
   clientType?: Prisma.EnumClientTypeFilter<"Client"> | $Enums.ClientType
-  fileNumber?: Prisma.StringNullableFilter<"Client"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   senderIncomingMails?: Prisma.IncomingMailListRelationFilter
   receiverIncomingMails?: Prisma.IncomingMailListRelationFilter
   senderOutgoingMails?: Prisma.OutgoingMailListRelationFilter
   receiverOutgoingMails?: Prisma.OutgoingMailListRelationFilter
+  documentFiles?: Prisma.DocumentFileListRelationFilter
   documents?: Prisma.DocumentListRelationFilter
 }
 
@@ -186,36 +179,35 @@ export type ClientOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   clientType?: Prisma.SortOrder
-  fileNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   senderIncomingMails?: Prisma.IncomingMailOrderByRelationAggregateInput
   receiverIncomingMails?: Prisma.IncomingMailOrderByRelationAggregateInput
   senderOutgoingMails?: Prisma.OutgoingMailOrderByRelationAggregateInput
   receiverOutgoingMails?: Prisma.OutgoingMailOrderByRelationAggregateInput
+  documentFiles?: Prisma.DocumentFileOrderByRelationAggregateInput
   documents?: Prisma.DocumentOrderByRelationAggregateInput
 }
 
 export type ClientWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  userId?: string
   AND?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
   OR?: Prisma.ClientWhereInput[]
   NOT?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
-  userId?: Prisma.StringFilter<"Client"> | string
   clientType?: Prisma.EnumClientTypeFilter<"Client"> | $Enums.ClientType
-  fileNumber?: Prisma.StringNullableFilter<"Client"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   senderIncomingMails?: Prisma.IncomingMailListRelationFilter
   receiverIncomingMails?: Prisma.IncomingMailListRelationFilter
   senderOutgoingMails?: Prisma.OutgoingMailListRelationFilter
   receiverOutgoingMails?: Prisma.OutgoingMailListRelationFilter
+  documentFiles?: Prisma.DocumentFileListRelationFilter
   documents?: Prisma.DocumentListRelationFilter
-}, "id">
+}, "id" | "userId">
 
 export type ClientOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   clientType?: Prisma.SortOrder
-  fileNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ClientCountOrderByAggregateInput
   _max?: Prisma.ClientMaxOrderByAggregateInput
   _min?: Prisma.ClientMinOrderByAggregateInput
@@ -228,18 +220,17 @@ export type ClientScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Client"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Client"> | string
   clientType?: Prisma.EnumClientTypeWithAggregatesFilter<"Client"> | $Enums.ClientType
-  fileNumber?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
 }
 
 export type ClientCreateInput = {
   id?: string
   clientType: $Enums.ClientType
-  fileNumber?: string | null
   user: Prisma.UserCreateNestedOneWithoutClientsInput
   senderIncomingMails?: Prisma.IncomingMailCreateNestedManyWithoutSenderInput
   receiverIncomingMails?: Prisma.IncomingMailCreateNestedManyWithoutReceiverInput
   senderOutgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutSenderInput
   receiverOutgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutReceiverInput
+  documentFiles?: Prisma.DocumentFileCreateNestedManyWithoutClientsInput
   documents?: Prisma.DocumentCreateNestedManyWithoutAddresseeInput
 }
 
@@ -247,23 +238,23 @@ export type ClientUncheckedCreateInput = {
   id?: string
   userId: string
   clientType: $Enums.ClientType
-  fileNumber?: string | null
   senderIncomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutSenderInput
   receiverIncomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutReceiverInput
   senderOutgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutSenderInput
   receiverOutgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutReceiverInput
+  documentFiles?: Prisma.DocumentFileUncheckedCreateNestedManyWithoutClientsInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
 export type ClientUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
-  fileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutClientsNestedInput
   senderIncomingMails?: Prisma.IncomingMailUpdateManyWithoutSenderNestedInput
   receiverIncomingMails?: Prisma.IncomingMailUpdateManyWithoutReceiverNestedInput
   senderOutgoingMails?: Prisma.OutgoingMailUpdateManyWithoutSenderNestedInput
   receiverOutgoingMails?: Prisma.OutgoingMailUpdateManyWithoutReceiverNestedInput
+  documentFiles?: Prisma.DocumentFileUpdateManyWithoutClientsNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutAddresseeNestedInput
 }
 
@@ -271,11 +262,11 @@ export type ClientUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
-  fileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderIncomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutSenderNestedInput
   receiverIncomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutReceiverNestedInput
   senderOutgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutSenderNestedInput
   receiverOutgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutReceiverNestedInput
+  documentFiles?: Prisma.DocumentFileUncheckedUpdateManyWithoutClientsNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
@@ -283,20 +274,17 @@ export type ClientCreateManyInput = {
   id?: string
   userId: string
   clientType: $Enums.ClientType
-  fileNumber?: string | null
 }
 
 export type ClientUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
-  fileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ClientUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
-  fileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ClientListRelationFilter = {
@@ -313,21 +301,18 @@ export type ClientCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   clientType?: Prisma.SortOrder
-  fileNumber?: Prisma.SortOrder
 }
 
 export type ClientMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   clientType?: Prisma.SortOrder
-  fileNumber?: Prisma.SortOrder
 }
 
 export type ClientMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   clientType?: Prisma.SortOrder
-  fileNumber?: Prisma.SortOrder
 }
 
 export type ClientNullableScalarRelationFilter = {
@@ -384,6 +369,44 @@ export type ClientUncheckedUpdateManyWithoutUserNestedInput = {
 
 export type EnumClientTypeFieldUpdateOperationsInput = {
   set?: $Enums.ClientType
+}
+
+export type ClientCreateNestedManyWithoutDocumentFilesInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutDocumentFilesInput, Prisma.ClientUncheckedCreateWithoutDocumentFilesInput> | Prisma.ClientCreateWithoutDocumentFilesInput[] | Prisma.ClientUncheckedCreateWithoutDocumentFilesInput[]
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutDocumentFilesInput | Prisma.ClientCreateOrConnectWithoutDocumentFilesInput[]
+  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+}
+
+export type ClientUncheckedCreateNestedManyWithoutDocumentFilesInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutDocumentFilesInput, Prisma.ClientUncheckedCreateWithoutDocumentFilesInput> | Prisma.ClientCreateWithoutDocumentFilesInput[] | Prisma.ClientUncheckedCreateWithoutDocumentFilesInput[]
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutDocumentFilesInput | Prisma.ClientCreateOrConnectWithoutDocumentFilesInput[]
+  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+}
+
+export type ClientUpdateManyWithoutDocumentFilesNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutDocumentFilesInput, Prisma.ClientUncheckedCreateWithoutDocumentFilesInput> | Prisma.ClientCreateWithoutDocumentFilesInput[] | Prisma.ClientUncheckedCreateWithoutDocumentFilesInput[]
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutDocumentFilesInput | Prisma.ClientCreateOrConnectWithoutDocumentFilesInput[]
+  upsert?: Prisma.ClientUpsertWithWhereUniqueWithoutDocumentFilesInput | Prisma.ClientUpsertWithWhereUniqueWithoutDocumentFilesInput[]
+  set?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  disconnect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  delete?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  update?: Prisma.ClientUpdateWithWhereUniqueWithoutDocumentFilesInput | Prisma.ClientUpdateWithWhereUniqueWithoutDocumentFilesInput[]
+  updateMany?: Prisma.ClientUpdateManyWithWhereWithoutDocumentFilesInput | Prisma.ClientUpdateManyWithWhereWithoutDocumentFilesInput[]
+  deleteMany?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
+}
+
+export type ClientUncheckedUpdateManyWithoutDocumentFilesNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutDocumentFilesInput, Prisma.ClientUncheckedCreateWithoutDocumentFilesInput> | Prisma.ClientCreateWithoutDocumentFilesInput[] | Prisma.ClientUncheckedCreateWithoutDocumentFilesInput[]
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutDocumentFilesInput | Prisma.ClientCreateOrConnectWithoutDocumentFilesInput[]
+  upsert?: Prisma.ClientUpsertWithWhereUniqueWithoutDocumentFilesInput | Prisma.ClientUpsertWithWhereUniqueWithoutDocumentFilesInput[]
+  set?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  disconnect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  delete?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  update?: Prisma.ClientUpdateWithWhereUniqueWithoutDocumentFilesInput | Prisma.ClientUpdateWithWhereUniqueWithoutDocumentFilesInput[]
+  updateMany?: Prisma.ClientUpdateManyWithWhereWithoutDocumentFilesInput | Prisma.ClientUpdateManyWithWhereWithoutDocumentFilesInput[]
+  deleteMany?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
 }
 
 export type ClientCreateNestedOneWithoutDocumentsInput = {
@@ -461,22 +484,22 @@ export type ClientUpdateOneRequiredWithoutReceiverOutgoingMailsNestedInput = {
 export type ClientCreateWithoutUserInput = {
   id?: string
   clientType: $Enums.ClientType
-  fileNumber?: string | null
   senderIncomingMails?: Prisma.IncomingMailCreateNestedManyWithoutSenderInput
   receiverIncomingMails?: Prisma.IncomingMailCreateNestedManyWithoutReceiverInput
   senderOutgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutSenderInput
   receiverOutgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutReceiverInput
+  documentFiles?: Prisma.DocumentFileCreateNestedManyWithoutClientsInput
   documents?: Prisma.DocumentCreateNestedManyWithoutAddresseeInput
 }
 
 export type ClientUncheckedCreateWithoutUserInput = {
   id?: string
   clientType: $Enums.ClientType
-  fileNumber?: string | null
   senderIncomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutSenderInput
   receiverIncomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutReceiverInput
   senderOutgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutSenderInput
   receiverOutgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutReceiverInput
+  documentFiles?: Prisma.DocumentFileUncheckedCreateNestedManyWithoutClientsInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
@@ -513,29 +536,71 @@ export type ClientScalarWhereInput = {
   id?: Prisma.StringFilter<"Client"> | string
   userId?: Prisma.StringFilter<"Client"> | string
   clientType?: Prisma.EnumClientTypeFilter<"Client"> | $Enums.ClientType
-  fileNumber?: Prisma.StringNullableFilter<"Client"> | string | null
 }
 
-export type ClientCreateWithoutDocumentsInput = {
+export type ClientCreateWithoutDocumentFilesInput = {
   id?: string
   clientType: $Enums.ClientType
-  fileNumber?: string | null
   user: Prisma.UserCreateNestedOneWithoutClientsInput
   senderIncomingMails?: Prisma.IncomingMailCreateNestedManyWithoutSenderInput
   receiverIncomingMails?: Prisma.IncomingMailCreateNestedManyWithoutReceiverInput
   senderOutgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutSenderInput
   receiverOutgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutReceiverInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutAddresseeInput
+}
+
+export type ClientUncheckedCreateWithoutDocumentFilesInput = {
+  id?: string
+  userId: string
+  clientType: $Enums.ClientType
+  senderIncomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutSenderInput
+  receiverIncomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutReceiverInput
+  senderOutgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutSenderInput
+  receiverOutgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutReceiverInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutAddresseeInput
+}
+
+export type ClientCreateOrConnectWithoutDocumentFilesInput = {
+  where: Prisma.ClientWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClientCreateWithoutDocumentFilesInput, Prisma.ClientUncheckedCreateWithoutDocumentFilesInput>
+}
+
+export type ClientUpsertWithWhereUniqueWithoutDocumentFilesInput = {
+  where: Prisma.ClientWhereUniqueInput
+  update: Prisma.XOR<Prisma.ClientUpdateWithoutDocumentFilesInput, Prisma.ClientUncheckedUpdateWithoutDocumentFilesInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutDocumentFilesInput, Prisma.ClientUncheckedCreateWithoutDocumentFilesInput>
+}
+
+export type ClientUpdateWithWhereUniqueWithoutDocumentFilesInput = {
+  where: Prisma.ClientWhereUniqueInput
+  data: Prisma.XOR<Prisma.ClientUpdateWithoutDocumentFilesInput, Prisma.ClientUncheckedUpdateWithoutDocumentFilesInput>
+}
+
+export type ClientUpdateManyWithWhereWithoutDocumentFilesInput = {
+  where: Prisma.ClientScalarWhereInput
+  data: Prisma.XOR<Prisma.ClientUpdateManyMutationInput, Prisma.ClientUncheckedUpdateManyWithoutDocumentFilesInput>
+}
+
+export type ClientCreateWithoutDocumentsInput = {
+  id?: string
+  clientType: $Enums.ClientType
+  user: Prisma.UserCreateNestedOneWithoutClientsInput
+  senderIncomingMails?: Prisma.IncomingMailCreateNestedManyWithoutSenderInput
+  receiverIncomingMails?: Prisma.IncomingMailCreateNestedManyWithoutReceiverInput
+  senderOutgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutSenderInput
+  receiverOutgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutReceiverInput
+  documentFiles?: Prisma.DocumentFileCreateNestedManyWithoutClientsInput
 }
 
 export type ClientUncheckedCreateWithoutDocumentsInput = {
   id?: string
   userId: string
   clientType: $Enums.ClientType
-  fileNumber?: string | null
   senderIncomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutSenderInput
   receiverIncomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutReceiverInput
   senderOutgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutSenderInput
   receiverOutgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutReceiverInput
+  documentFiles?: Prisma.DocumentFileUncheckedCreateNestedManyWithoutClientsInput
 }
 
 export type ClientCreateOrConnectWithoutDocumentsInput = {
@@ -557,33 +622,33 @@ export type ClientUpdateToOneWithWhereWithoutDocumentsInput = {
 export type ClientUpdateWithoutDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
-  fileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutClientsNestedInput
   senderIncomingMails?: Prisma.IncomingMailUpdateManyWithoutSenderNestedInput
   receiverIncomingMails?: Prisma.IncomingMailUpdateManyWithoutReceiverNestedInput
   senderOutgoingMails?: Prisma.OutgoingMailUpdateManyWithoutSenderNestedInput
   receiverOutgoingMails?: Prisma.OutgoingMailUpdateManyWithoutReceiverNestedInput
+  documentFiles?: Prisma.DocumentFileUpdateManyWithoutClientsNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
-  fileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderIncomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutSenderNestedInput
   receiverIncomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutReceiverNestedInput
   senderOutgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutSenderNestedInput
   receiverOutgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutReceiverNestedInput
+  documentFiles?: Prisma.DocumentFileUncheckedUpdateManyWithoutClientsNestedInput
 }
 
 export type ClientCreateWithoutSenderIncomingMailsInput = {
   id?: string
   clientType: $Enums.ClientType
-  fileNumber?: string | null
   user: Prisma.UserCreateNestedOneWithoutClientsInput
   receiverIncomingMails?: Prisma.IncomingMailCreateNestedManyWithoutReceiverInput
   senderOutgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutSenderInput
   receiverOutgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutReceiverInput
+  documentFiles?: Prisma.DocumentFileCreateNestedManyWithoutClientsInput
   documents?: Prisma.DocumentCreateNestedManyWithoutAddresseeInput
 }
 
@@ -591,10 +656,10 @@ export type ClientUncheckedCreateWithoutSenderIncomingMailsInput = {
   id?: string
   userId: string
   clientType: $Enums.ClientType
-  fileNumber?: string | null
   receiverIncomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutReceiverInput
   senderOutgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutSenderInput
   receiverOutgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutReceiverInput
+  documentFiles?: Prisma.DocumentFileUncheckedCreateNestedManyWithoutClientsInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
@@ -606,11 +671,11 @@ export type ClientCreateOrConnectWithoutSenderIncomingMailsInput = {
 export type ClientCreateWithoutReceiverIncomingMailsInput = {
   id?: string
   clientType: $Enums.ClientType
-  fileNumber?: string | null
   user: Prisma.UserCreateNestedOneWithoutClientsInput
   senderIncomingMails?: Prisma.IncomingMailCreateNestedManyWithoutSenderInput
   senderOutgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutSenderInput
   receiverOutgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutReceiverInput
+  documentFiles?: Prisma.DocumentFileCreateNestedManyWithoutClientsInput
   documents?: Prisma.DocumentCreateNestedManyWithoutAddresseeInput
 }
 
@@ -618,10 +683,10 @@ export type ClientUncheckedCreateWithoutReceiverIncomingMailsInput = {
   id?: string
   userId: string
   clientType: $Enums.ClientType
-  fileNumber?: string | null
   senderIncomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutSenderInput
   senderOutgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutSenderInput
   receiverOutgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutReceiverInput
+  documentFiles?: Prisma.DocumentFileUncheckedCreateNestedManyWithoutClientsInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
@@ -644,11 +709,11 @@ export type ClientUpdateToOneWithWhereWithoutSenderIncomingMailsInput = {
 export type ClientUpdateWithoutSenderIncomingMailsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
-  fileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutClientsNestedInput
   receiverIncomingMails?: Prisma.IncomingMailUpdateManyWithoutReceiverNestedInput
   senderOutgoingMails?: Prisma.OutgoingMailUpdateManyWithoutSenderNestedInput
   receiverOutgoingMails?: Prisma.OutgoingMailUpdateManyWithoutReceiverNestedInput
+  documentFiles?: Prisma.DocumentFileUpdateManyWithoutClientsNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutAddresseeNestedInput
 }
 
@@ -656,10 +721,10 @@ export type ClientUncheckedUpdateWithoutSenderIncomingMailsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
-  fileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receiverIncomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutReceiverNestedInput
   senderOutgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutSenderNestedInput
   receiverOutgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutReceiverNestedInput
+  documentFiles?: Prisma.DocumentFileUncheckedUpdateManyWithoutClientsNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
@@ -677,11 +742,11 @@ export type ClientUpdateToOneWithWhereWithoutReceiverIncomingMailsInput = {
 export type ClientUpdateWithoutReceiverIncomingMailsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
-  fileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutClientsNestedInput
   senderIncomingMails?: Prisma.IncomingMailUpdateManyWithoutSenderNestedInput
   senderOutgoingMails?: Prisma.OutgoingMailUpdateManyWithoutSenderNestedInput
   receiverOutgoingMails?: Prisma.OutgoingMailUpdateManyWithoutReceiverNestedInput
+  documentFiles?: Prisma.DocumentFileUpdateManyWithoutClientsNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutAddresseeNestedInput
 }
 
@@ -689,21 +754,21 @@ export type ClientUncheckedUpdateWithoutReceiverIncomingMailsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
-  fileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderIncomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutSenderNestedInput
   senderOutgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutSenderNestedInput
   receiverOutgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutReceiverNestedInput
+  documentFiles?: Prisma.DocumentFileUncheckedUpdateManyWithoutClientsNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
 export type ClientCreateWithoutSenderOutgoingMailsInput = {
   id?: string
   clientType: $Enums.ClientType
-  fileNumber?: string | null
   user: Prisma.UserCreateNestedOneWithoutClientsInput
   senderIncomingMails?: Prisma.IncomingMailCreateNestedManyWithoutSenderInput
   receiverIncomingMails?: Prisma.IncomingMailCreateNestedManyWithoutReceiverInput
   receiverOutgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutReceiverInput
+  documentFiles?: Prisma.DocumentFileCreateNestedManyWithoutClientsInput
   documents?: Prisma.DocumentCreateNestedManyWithoutAddresseeInput
 }
 
@@ -711,10 +776,10 @@ export type ClientUncheckedCreateWithoutSenderOutgoingMailsInput = {
   id?: string
   userId: string
   clientType: $Enums.ClientType
-  fileNumber?: string | null
   senderIncomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutSenderInput
   receiverIncomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutReceiverInput
   receiverOutgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutReceiverInput
+  documentFiles?: Prisma.DocumentFileUncheckedCreateNestedManyWithoutClientsInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
@@ -726,11 +791,11 @@ export type ClientCreateOrConnectWithoutSenderOutgoingMailsInput = {
 export type ClientCreateWithoutReceiverOutgoingMailsInput = {
   id?: string
   clientType: $Enums.ClientType
-  fileNumber?: string | null
   user: Prisma.UserCreateNestedOneWithoutClientsInput
   senderIncomingMails?: Prisma.IncomingMailCreateNestedManyWithoutSenderInput
   receiverIncomingMails?: Prisma.IncomingMailCreateNestedManyWithoutReceiverInput
   senderOutgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutSenderInput
+  documentFiles?: Prisma.DocumentFileCreateNestedManyWithoutClientsInput
   documents?: Prisma.DocumentCreateNestedManyWithoutAddresseeInput
 }
 
@@ -738,10 +803,10 @@ export type ClientUncheckedCreateWithoutReceiverOutgoingMailsInput = {
   id?: string
   userId: string
   clientType: $Enums.ClientType
-  fileNumber?: string | null
   senderIncomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutSenderInput
   receiverIncomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutReceiverInput
   senderOutgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutSenderInput
+  documentFiles?: Prisma.DocumentFileUncheckedCreateNestedManyWithoutClientsInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
@@ -764,11 +829,11 @@ export type ClientUpdateToOneWithWhereWithoutSenderOutgoingMailsInput = {
 export type ClientUpdateWithoutSenderOutgoingMailsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
-  fileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutClientsNestedInput
   senderIncomingMails?: Prisma.IncomingMailUpdateManyWithoutSenderNestedInput
   receiverIncomingMails?: Prisma.IncomingMailUpdateManyWithoutReceiverNestedInput
   receiverOutgoingMails?: Prisma.OutgoingMailUpdateManyWithoutReceiverNestedInput
+  documentFiles?: Prisma.DocumentFileUpdateManyWithoutClientsNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutAddresseeNestedInput
 }
 
@@ -776,10 +841,10 @@ export type ClientUncheckedUpdateWithoutSenderOutgoingMailsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
-  fileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderIncomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutSenderNestedInput
   receiverIncomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutReceiverNestedInput
   receiverOutgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutReceiverNestedInput
+  documentFiles?: Prisma.DocumentFileUncheckedUpdateManyWithoutClientsNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
@@ -797,11 +862,11 @@ export type ClientUpdateToOneWithWhereWithoutReceiverOutgoingMailsInput = {
 export type ClientUpdateWithoutReceiverOutgoingMailsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
-  fileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutClientsNestedInput
   senderIncomingMails?: Prisma.IncomingMailUpdateManyWithoutSenderNestedInput
   receiverIncomingMails?: Prisma.IncomingMailUpdateManyWithoutReceiverNestedInput
   senderOutgoingMails?: Prisma.OutgoingMailUpdateManyWithoutSenderNestedInput
+  documentFiles?: Prisma.DocumentFileUpdateManyWithoutClientsNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutAddresseeNestedInput
 }
 
@@ -809,23 +874,49 @@ export type ClientUncheckedUpdateWithoutReceiverOutgoingMailsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
-  fileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderIncomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutSenderNestedInput
   receiverIncomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutReceiverNestedInput
   senderOutgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutSenderNestedInput
+  documentFiles?: Prisma.DocumentFileUncheckedUpdateManyWithoutClientsNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
 export type ClientCreateManyUserInput = {
   id?: string
   clientType: $Enums.ClientType
-  fileNumber?: string | null
 }
 
 export type ClientUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
-  fileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderIncomingMails?: Prisma.IncomingMailUpdateManyWithoutSenderNestedInput
+  receiverIncomingMails?: Prisma.IncomingMailUpdateManyWithoutReceiverNestedInput
+  senderOutgoingMails?: Prisma.OutgoingMailUpdateManyWithoutSenderNestedInput
+  receiverOutgoingMails?: Prisma.OutgoingMailUpdateManyWithoutReceiverNestedInput
+  documentFiles?: Prisma.DocumentFileUpdateManyWithoutClientsNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutAddresseeNestedInput
+}
+
+export type ClientUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
+  senderIncomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutSenderNestedInput
+  receiverIncomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutReceiverNestedInput
+  senderOutgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutSenderNestedInput
+  receiverOutgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutReceiverNestedInput
+  documentFiles?: Prisma.DocumentFileUncheckedUpdateManyWithoutClientsNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutAddresseeNestedInput
+}
+
+export type ClientUncheckedUpdateManyWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
+}
+
+export type ClientUpdateWithoutDocumentFilesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
+  user?: Prisma.UserUpdateOneRequiredWithoutClientsNestedInput
   senderIncomingMails?: Prisma.IncomingMailUpdateManyWithoutSenderNestedInput
   receiverIncomingMails?: Prisma.IncomingMailUpdateManyWithoutReceiverNestedInput
   senderOutgoingMails?: Prisma.OutgoingMailUpdateManyWithoutSenderNestedInput
@@ -833,10 +924,10 @@ export type ClientUpdateWithoutUserInput = {
   documents?: Prisma.DocumentUpdateManyWithoutAddresseeNestedInput
 }
 
-export type ClientUncheckedUpdateWithoutUserInput = {
+export type ClientUncheckedUpdateWithoutDocumentFilesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
-  fileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderIncomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutSenderNestedInput
   receiverIncomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutReceiverNestedInput
   senderOutgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutSenderNestedInput
@@ -844,10 +935,10 @@ export type ClientUncheckedUpdateWithoutUserInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
-export type ClientUncheckedUpdateManyWithoutUserInput = {
+export type ClientUncheckedUpdateManyWithoutDocumentFilesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   clientType?: Prisma.EnumClientTypeFieldUpdateOperationsInput | $Enums.ClientType
-  fileNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -860,6 +951,7 @@ export type ClientCountOutputType = {
   receiverIncomingMails: number
   senderOutgoingMails: number
   receiverOutgoingMails: number
+  documentFiles: number
   documents: number
 }
 
@@ -868,6 +960,7 @@ export type ClientCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   receiverIncomingMails?: boolean | ClientCountOutputTypeCountReceiverIncomingMailsArgs
   senderOutgoingMails?: boolean | ClientCountOutputTypeCountSenderOutgoingMailsArgs
   receiverOutgoingMails?: boolean | ClientCountOutputTypeCountReceiverOutgoingMailsArgs
+  documentFiles?: boolean | ClientCountOutputTypeCountDocumentFilesArgs
   documents?: boolean | ClientCountOutputTypeCountDocumentsArgs
 }
 
@@ -912,6 +1005,13 @@ export type ClientCountOutputTypeCountReceiverOutgoingMailsArgs<ExtArgs extends 
 /**
  * ClientCountOutputType without action
  */
+export type ClientCountOutputTypeCountDocumentFilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DocumentFileWhereInput
+}
+
+/**
+ * ClientCountOutputType without action
+ */
 export type ClientCountOutputTypeCountDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.DocumentWhereInput
 }
@@ -921,12 +1021,12 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   id?: boolean
   userId?: boolean
   clientType?: boolean
-  fileNumber?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   senderIncomingMails?: boolean | Prisma.Client$senderIncomingMailsArgs<ExtArgs>
   receiverIncomingMails?: boolean | Prisma.Client$receiverIncomingMailsArgs<ExtArgs>
   senderOutgoingMails?: boolean | Prisma.Client$senderOutgoingMailsArgs<ExtArgs>
   receiverOutgoingMails?: boolean | Prisma.Client$receiverOutgoingMailsArgs<ExtArgs>
+  documentFiles?: boolean | Prisma.Client$documentFilesArgs<ExtArgs>
   documents?: boolean | Prisma.Client$documentsArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["client"]>
@@ -935,7 +1035,6 @@ export type ClientSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   userId?: boolean
   clientType?: boolean
-  fileNumber?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["client"]>
 
@@ -943,7 +1042,6 @@ export type ClientSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   userId?: boolean
   clientType?: boolean
-  fileNumber?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["client"]>
 
@@ -951,16 +1049,16 @@ export type ClientSelectScalar = {
   id?: boolean
   userId?: boolean
   clientType?: boolean
-  fileNumber?: boolean
 }
 
-export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "clientType" | "fileNumber", ExtArgs["result"]["client"]>
+export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "clientType", ExtArgs["result"]["client"]>
 export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   senderIncomingMails?: boolean | Prisma.Client$senderIncomingMailsArgs<ExtArgs>
   receiverIncomingMails?: boolean | Prisma.Client$receiverIncomingMailsArgs<ExtArgs>
   senderOutgoingMails?: boolean | Prisma.Client$senderOutgoingMailsArgs<ExtArgs>
   receiverOutgoingMails?: boolean | Prisma.Client$receiverOutgoingMailsArgs<ExtArgs>
+  documentFiles?: boolean | Prisma.Client$documentFilesArgs<ExtArgs>
   documents?: boolean | Prisma.Client$documentsArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -979,13 +1077,13 @@ export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     receiverIncomingMails: Prisma.$IncomingMailPayload<ExtArgs>[]
     senderOutgoingMails: Prisma.$OutgoingMailPayload<ExtArgs>[]
     receiverOutgoingMails: Prisma.$OutgoingMailPayload<ExtArgs>[]
+    documentFiles: Prisma.$DocumentFilePayload<ExtArgs>[]
     documents: Prisma.$DocumentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
     clientType: $Enums.ClientType
-    fileNumber: string | null
   }, ExtArgs["result"]["client"]>
   composites: {}
 }
@@ -1385,6 +1483,7 @@ export interface Prisma__ClientClient<T, Null = never, ExtArgs extends runtime.T
   receiverIncomingMails<T extends Prisma.Client$receiverIncomingMailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$receiverIncomingMailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IncomingMailPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   senderOutgoingMails<T extends Prisma.Client$senderOutgoingMailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$senderOutgoingMailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutgoingMailPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   receiverOutgoingMails<T extends Prisma.Client$receiverOutgoingMailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$receiverOutgoingMailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutgoingMailPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  documentFiles<T extends Prisma.Client$documentFilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$documentFilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentFilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   documents<T extends Prisma.Client$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1418,7 +1517,6 @@ export interface ClientFieldRefs {
   readonly id: Prisma.FieldRef<"Client", 'String'>
   readonly userId: Prisma.FieldRef<"Client", 'String'>
   readonly clientType: Prisma.FieldRef<"Client", 'ClientType'>
-  readonly fileNumber: Prisma.FieldRef<"Client", 'String'>
 }
     
 
@@ -1913,6 +2011,30 @@ export type Client$receiverOutgoingMailsArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.OutgoingMailScalarFieldEnum | Prisma.OutgoingMailScalarFieldEnum[]
+}
+
+/**
+ * Client.documentFiles
+ */
+export type Client$documentFilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DocumentFile
+   */
+  select?: Prisma.DocumentFileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DocumentFile
+   */
+  omit?: Prisma.DocumentFileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DocumentFileInclude<ExtArgs> | null
+  where?: Prisma.DocumentFileWhereInput
+  orderBy?: Prisma.DocumentFileOrderByWithRelationInput | Prisma.DocumentFileOrderByWithRelationInput[]
+  cursor?: Prisma.DocumentFileWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DocumentFileScalarFieldEnum | Prisma.DocumentFileScalarFieldEnum[]
 }
 
 /**

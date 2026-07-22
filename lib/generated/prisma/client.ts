@@ -52,10 +52,25 @@ export type User = Prisma.UserModel
  */
 export type Client = Prisma.ClientModel
 /**
+ * Model FileLocation
+ * 
+ */
+export type FileLocation = Prisma.FileLocationModel
+/**
+ * Model DocumentFile
+ * 
+ */
+export type DocumentFile = Prisma.DocumentFileModel
+/**
  * Model Document
  * 
  */
 export type Document = Prisma.DocumentModel
+/**
+ * Model Media
+ * 
+ */
+export type Media = Prisma.MediaModel
 /**
  * Model BlackMinuting
  * 
@@ -76,3 +91,18 @@ export type IncomingMail = Prisma.IncomingMailModel
  * 
  */
 export type OutgoingMail = Prisma.OutgoingMailModel
+/**
+ * Model Session
+ * 
+ */
+export type Session = Prisma.SessionModel
+/**
+ * Model Account
+ * 
+ */
+export type Account = Prisma.AccountModel
+/**
+ * Model Verification
+ * 
+ */
+export type Verification = Prisma.VerificationModel

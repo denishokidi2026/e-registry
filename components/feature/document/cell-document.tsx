@@ -29,13 +29,13 @@ export default function CellDocument({ incomingMail }: Props) {
     <div>
       <HoverCard>
         <HoverCardTrigger>
-          <span className="underline capitalize decoration-dotted underline-offset-3">
+          <span className="underline capitalize max-w-2xs line-clamp-2 text-wrap decoration-dotted underline-offset-3">
             {subject.toLocaleLowerCase()}
           </span>
         </HoverCardTrigger>
         <HoverCardContent className={"space-y-2"}>
           <CardHeader className="gap-0 border-b">
-            <CardTitle className="uppercase">{subject}</CardTitle>
+            <CardTitle className="uppercase line-clamp-2">{subject}</CardTitle>
             <CardDescription>{fileClassification}</CardDescription>
           </CardHeader>
 

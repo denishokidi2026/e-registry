@@ -53,11 +53,17 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   Client: 'Client',
+  FileLocation: 'FileLocation',
+  DocumentFile: 'DocumentFile',
   Document: 'Document',
+  Media: 'Media',
   BlackMinuting: 'BlackMinuting',
   OriginatingOrganization: 'OriginatingOrganization',
   IncomingMail: 'IncomingMail',
-  OutgoingMail: 'OutgoingMail'
+  OutgoingMail: 'OutgoingMail',
+  Session: 'Session',
+  Account: 'Account',
+  Verification: 'Verification'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -82,7 +88,11 @@ export const UserScalarFieldEnum = {
   title: 'title',
   email: 'email',
   contact: 'contact',
-  role: 'role'
+  role: 'role',
+  emailVerified: 'emailVerified',
+  image: 'image',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -91,25 +101,57 @@ export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof User
 export const ClientScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  clientType: 'clientType',
-  fileNumber: 'fileNumber'
+  clientType: 'clientType'
 } as const
 
 export type ClientScalarFieldEnum = (typeof ClientScalarFieldEnum)[keyof typeof ClientScalarFieldEnum]
 
 
-export const DocumentScalarFieldEnum = {
+export const FileLocationScalarFieldEnum = {
+  id: 'id',
+  location: 'location',
+  row: 'row',
+  column: 'column'
+} as const
+
+export type FileLocationScalarFieldEnum = (typeof FileLocationScalarFieldEnum)[keyof typeof FileLocationScalarFieldEnum]
+
+
+export const DocumentFileScalarFieldEnum = {
   id: 'id',
   fileClassification: 'fileClassification',
+  fileType: 'fileType',
+  fileLocationId: 'fileLocationId'
+} as const
+
+export type DocumentFileScalarFieldEnum = (typeof DocumentFileScalarFieldEnum)[keyof typeof DocumentFileScalarFieldEnum]
+
+
+export const DocumentScalarFieldEnum = {
+  id: 'id',
   subject: 'subject',
   dateOnLetter: 'dateOnLetter',
   dateReceived: 'dateReceived',
   originatingOrganizationId: 'originatingOrganizationId',
   issue: 'issue',
-  clientId: 'clientId'
+  clientId: 'clientId',
+  documentFileId: 'documentFileId'
 } as const
 
 export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
+
+
+export const MediaScalarFieldEnum = {
+  id: 'id',
+  extension: 'extension',
+  mediaType: 'mediaType',
+  title: 'title',
+  fileUrl: 'fileUrl',
+  createdAt: 'createdAt',
+  documentId: 'documentId'
+} as const
+
+export type MediaScalarFieldEnum = (typeof MediaScalarFieldEnum)[keyof typeof MediaScalarFieldEnum]
 
 
 export const BlackMinutingScalarFieldEnum = {
@@ -160,6 +202,51 @@ export const OutgoingMailScalarFieldEnum = {
 } as const
 
 export type OutgoingMailScalarFieldEnum = (typeof OutgoingMailScalarFieldEnum)[keyof typeof OutgoingMailScalarFieldEnum]
+
+
+export const SessionScalarFieldEnum = {
+  id: 'id',
+  expiresAt: 'expiresAt',
+  token: 'token',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  userId: 'userId'
+} as const
+
+export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
+export const AccountScalarFieldEnum = {
+  id: 'id',
+  accountId: 'accountId',
+  providerId: 'providerId',
+  userId: 'userId',
+  accessToken: 'accessToken',
+  refreshToken: 'refreshToken',
+  idToken: 'idToken',
+  accessTokenExpiresAt: 'accessTokenExpiresAt',
+  refreshTokenExpiresAt: 'refreshTokenExpiresAt',
+  scope: 'scope',
+  password: 'password',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AccountScalarFieldEnum = (typeof AccountScalarFieldEnum)[keyof typeof AccountScalarFieldEnum]
+
+
+export const VerificationScalarFieldEnum = {
+  id: 'id',
+  identifier: 'identifier',
+  value: 'value',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VerificationScalarFieldEnum = (typeof VerificationScalarFieldEnum)[keyof typeof VerificationScalarFieldEnum]
 
 
 export const SortOrder = {

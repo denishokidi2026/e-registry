@@ -13,7 +13,7 @@ export const getAllClients = cache(async () => {
 export async function upsertClient(input: ClientSchema) {
   const {
     id,
-    fileNumber,
+    documentFile,
     clientType,
     user: { name, title, contact, email, role, id: userId },
   } = clientSchema.parse(input);
@@ -34,7 +34,25 @@ export async function upsertClient(input: ClientSchema) {
         },
       },
       clientType,
-      fileNumber,
+      documentFiles: {
+        connectOrCreate: {
+          where: { id: documentFile?.id },
+          create: {
+            fileType: documentFile?.fileType,
+            fileClassification: documentFile?.fileClassification,
+            fileLocation: {
+              connectOrCreate: {
+                where: { id: documentFile?.fileLocation?.id },
+                create: {
+                  location: documentFile?.fileLocation?.location || "",
+                  column: documentFile?.fileLocation?.column,
+                  row: documentFile?.fileLocation?.row,
+                },
+              },
+            },
+          },
+        },
+      },
     },
     update: {
       user: {
@@ -50,7 +68,26 @@ export async function upsertClient(input: ClientSchema) {
         },
       },
       clientType,
-      fileNumber,
+      documentFiles: {
+        connectOrCreate: {
+          where: { id: documentFile?.id },
+          create: {
+            fileType: documentFile?.fileType,
+            fileClassification: documentFile?.fileClassification,
+            fileLocation: {
+              connectOrCreate: {
+                where: { id: documentFile?.fileLocation?.id },
+                create: {
+                  location: documentFile?.fileLocation?.location || "",
+                  column: documentFile?.fileLocation?.column,
+                  row: documentFile?.fileLocation?.row,
+                },
+              },
+            },
+          },
+        },
+      },
     },
+    include: clientDataInclude,
   });
 }

@@ -30,15 +30,14 @@ export function EmptyContainer({
       <Icon
         className={cn(
           "size-20 fill-accent text-accent-foreground",
-          required && "animate-bounce fill-primary text-primary-foreground",
+          required &&
+            "animate-bounce fill-primary/20 text-accent-foreground/50",
         )}
-        strokeWidth={0.5}
+        strokeWidth={0.35}
       />
       <EmptyHeader>
-        <EmptyTitle className={cn(required && "animate-pulse")}>
-          {title}
-        </EmptyTitle>
-        <EmptyDescription className={cn(required && "animate-pulse")}>
+        <EmptyTitle className={cn(required && "shimmer")}>{title}</EmptyTitle>
+        <EmptyDescription className={cn(required && "shimmer")}>
           {description}
         </EmptyDescription>
       </EmptyHeader>

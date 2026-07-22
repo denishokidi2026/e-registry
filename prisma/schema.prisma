@@ -13,25 +13,33 @@ datasource db {
 }
 
 model User {
-  id      String   @id @default(uuid())
-  name    String
-  title   String
-  email   String?  @unique
-  contact String?
-  role    Role     @default(USER)
-  clients Client[]
+  id            String    @id @default(uuid())
+  name          String
+  title         String
+  email         String?   @unique
+  contact       String?
+  role          Role      @default(USER)
+  clients       Client[]
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  @@map("user")
 }
 
 model Client {
   id                    String         @id @default(uuid())
-  user                  User           @relation(fields: [userId], references: [id])
-  userId                String
+  user                  User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId                String         @unique
   senderIncomingMails   IncomingMail[] @relation(name: "senders")
   receiverIncomingMails IncomingMail[] @relation(name: "receivers")
   senderOutgoingMails   OutgoingMail[] @relation(name: "senders")
   receiverOutgoingMails OutgoingMail[] @relation(name: "receivers")
   clientType            ClientType
-  fileNumber            String?
+  documentFiles         DocumentFile[]
   documents             Document[]
 }
 
@@ -47,9 +55,36 @@ enum Role {
   SUPER_USER
 }
 
+model FileLocation {
+  id            String         @id @default(uuid())
+  location      String
+  row           String?
+  column        String?
+  documentFiles DocumentFile[]
+
+  @@unique([location, row, column])
+}
+
+model DocumentFile {
+  id                 String           @id @default(uuid())
+  fileClassification String?
+  fileType           DocumentFileType @default(SUBJECT)
+  documents          Document[]
+  clients            Client[]
+  fileLocation       FileLocation?    @relation(fields: [fileLocationId], references: [id])
+  fileLocationId     String?
+}
+
+enum DocumentFileType {
+  PERSONAL
+  CONFIDENTIAL
+  OPEN
+  SUBJECT
+  FLIMSY
+}
+
 model Document {
   id                        String                   @id @default(uuid())
-  fileClassification        String
   subject                   String
   dateOnLetter              DateTime
   dateReceived              DateTime                 @default(now())
@@ -61,6 +96,26 @@ model Document {
   outgoingMails             OutgoingMail[]
   addressee                 Client?                  @relation(fields: [clientId], references: [id])
   clientId                  String?
+  medias                    Media[]
+  documentFile              DocumentFile?            @relation(fields: [documentFileId], references: [id])
+  documentFileId            String?
+}
+
+model Media {
+  id         String    @id @default(uuid())
+  extension  String
+  mediaType  MediaType @default(PDF)
+  title      String?
+  fileUrl    String
+  createdAt  DateTime  @default(now())
+  document   Document? @relation(fields: [documentId], references: [id])
+  documentId String?
+}
+
+enum MediaType {
+  VIDEO
+  PDF
+  IMAGE
 }
 
 model BlackMinuting {
@@ -70,7 +125,7 @@ model BlackMinuting {
   actionOfficer String
   actionTaken   String
   passToOfficer String
-  document      Document? @relation(fields: [documentId], references: [id])
+  document      Document? @relation(fields: [documentId], references: [id], onDelete: Cascade)
   documentId    String?
 }
 
@@ -86,26 +141,74 @@ model OriginatingOrganization {
 
 model IncomingMail {
   id         String   @id @default(uuid())
-  sender     Client   @relation(name: "senders", fields: [senderId], references: [id])
-  receiver   Client   @relation(name: "receivers", fields: [receiverId], references: [id])
+  sender     Client   @relation(name: "senders", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver   Client   @relation(name: "receivers", fields: [receiverId], references: [id], onDelete: Cascade)
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
   senderId   String
   receiverId String
-  document   Document @relation(fields: [documentId], references: [id])
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
   documentId String
   dispatched Boolean  @default(false)
 }
 
 model OutgoingMail {
   id         String   @id @default(uuid())
-  sender     Client   @relation(name: "senders", fields: [senderId], references: [id])
-  receiver   Client   @relation(name: "receivers", fields: [receiverId], references: [id])
+  sender     Client   @relation(name: "senders", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver   Client   @relation(name: "receivers", fields: [receiverId], references: [id], onDelete: Cascade)
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
   senderId   String
   receiverId String
-  document   Document @relation(fields: [documentId], references: [id])
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
   documentId String
   dispatched Boolean  @default(false)
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
 }

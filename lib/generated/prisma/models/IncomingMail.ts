@@ -491,10 +491,6 @@ export type IncomingMailUncheckedUpdateManyWithoutDocumentNestedInput = {
   deleteMany?: Prisma.IncomingMailScalarWhereInput | Prisma.IncomingMailScalarWhereInput[]
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type IncomingMailCreateWithoutSenderInput = {
   id?: string
   createdAt?: Date | string

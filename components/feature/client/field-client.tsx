@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import ButtonAddEditClient from "@/components/feature/client/button-add-edit-client";
 import {
   ChosenClientCommandItem,
@@ -14,6 +15,7 @@ import {
 } from "@/components/ui/command";
 import {
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -35,7 +37,7 @@ import {
   FieldValues,
   UseFormReturn,
 } from "react-hook-form";
-import { getAllClients } from "./client/action";
+import { getAllClients } from "./action";
 
 interface Props<T extends FieldValues> {
   form: UseFormReturn<T>;
@@ -43,6 +45,8 @@ interface Props<T extends FieldValues> {
   title: string;
   showFileNumber?: boolean;
   clientType: ClientType;
+  description?: string;
+  required?: boolean;
 }
 
 export default function FieldClient<T extends FieldValues>({
@@ -51,8 +55,11 @@ export default function FieldClient<T extends FieldValues>({
   title,
   showFileNumber,
   clientType,
+  required,
+  description,
 }: Props<T>) {
   const [open, setOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const { status, data: allClients } = useQuery({
     queryKey: ["all-clients"],
@@ -61,8 +68,12 @@ export default function FieldClient<T extends FieldValues>({
   if (status === "pending") {
     return (
       <div className="flex space-y-2 flex-col">
-        <Skeleton className="w-3/4 h-3" />
+        <div className="flex items-center gap-3">
+          <Skeleton className="size-9" />
+          <Skeleton className="w-1/4 h-4" />
+        </div>
         <Skeleton className="w-full h-9" />
+        <Skeleton className="w-3/4 h-3" />
       </div>
     );
   }
@@ -73,7 +84,7 @@ export default function FieldClient<T extends FieldValues>({
     <FormField
       control={form.control}
       name={name}
-      render={({ field }) => (
+      render={({ field, fieldState }) => (
         <FormItem>
           <div className="flex gap-2 items-center">
             <ButtonAddEditClient
@@ -81,10 +92,17 @@ export default function FieldClient<T extends FieldValues>({
               size={"icon-sm"}
               showFileNumber={showFileNumber}
               clientType={clientType}
+              initialValue={searchQuery}
+              onClientAdded={(client) => {
+                form.setValue(name, client as FieldPathValue<T, typeof name>);
+                setOpen(false);
+              }}
             >
               <PlusIcon />
             </ButtonAddEditClient>
-            <FormLabel className="capitalize">{title || "Sender"}</FormLabel>
+            <FormLabel className="capitalize" required={required}>
+              {title || "Sender"}
+            </FormLabel>
           </div>
           <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger
@@ -116,6 +134,8 @@ export default function FieldClient<T extends FieldValues>({
               <Command>
                 <CommandInput
                   placeholder={`Search ${title}...`}
+                  value={searchQuery}
+                  onValueChange={setSearchQuery}
                   className="h-9"
                 />
                 <CommandList>
@@ -124,36 +144,47 @@ export default function FieldClient<T extends FieldValues>({
                     <ButtonAddEditClient
                       showFileNumber={showFileNumber}
                       clientType={clientType}
+                      initialValue={searchQuery}
+                      onClientAdded={(client) => {
+                        form.setValue(
+                          name,
+                          client as FieldPathValue<T, typeof name>,
+                        );
+                        setOpen(false);
+                      }}
                     >
                       Add it
                     </ButtonAddEditClient>
                   </CommandEmpty>
                   <CommandGroup>
-                    {allClients.map((sender) => {
-                      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-                      const { id, ...shreddedSender } = sender;
+                    {allClients.map((client) => {
+                      const {
+                        id,
+                        updatedAt,
+                        createdAt,
+                        emailVerified,
+                        image,
+                        ...shreddedUser
+                      } = client.user;
                       const value = (
-                        Object.values(shreddedSender).filter(
-                          Boolean,
-                        ) as string[]
+                        Object.values(shreddedUser).filter(Boolean) as string[]
                       ).join(", ");
                       return (
                         <CommandItem
-                          key={sender.id}
+                          key={client.id}
                           value={value}
                           onSelect={(currentValue) => {
-                            console.log({ currentValue });
                             form.setValue(
                               name,
-                              sender as FieldPathValue<T, typeof name>,
+                              client as FieldPathValue<T, typeof name>,
                             );
                             form.clearErrors(name);
                             setOpen(false);
                           }}
                         >
                           <CommandItemClient
-                            client={sender}
-                            isChecked={field.value?.id === sender.id}
+                            client={client}
+                            isChecked={field.value?.id === client.id}
                             className="p-0"
                           />
                         </CommandItem>
@@ -164,7 +195,7 @@ export default function FieldClient<T extends FieldValues>({
               </Command>
             </PopoverContent>
           </Popover>
-
+          <FormDescription>{description}</FormDescription>
           <FormMessage />
         </FormItem>
       )}

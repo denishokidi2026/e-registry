@@ -1,9 +1,20 @@
+import logo from "@/assets/logo.png";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
+
+export const webName = `e-registry`;
+export const organization = "Lira City Council";
+export const siteConfig = {
+  name: webName,
+  url: process.env.NEXT_PUBLIC_BASE_URL,
+  logo,
+  defaultCoverImage: "/web-app-manifest-512x512.png",
+  description: `Electronic Digital Records Management System for ${webName}.`,
+};
 
 export function getColorsFromText(text: string) {
   // deterministic hex based on name length

@@ -25,3 +25,23 @@ export const Role = {
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const DocumentFileType = {
+  PERSONAL: 'PERSONAL',
+  CONFIDENTIAL: 'CONFIDENTIAL',
+  OPEN: 'OPEN',
+  SUBJECT: 'SUBJECT',
+  FLIMSY: 'FLIMSY'
+} as const
+
+export type DocumentFileType = (typeof DocumentFileType)[keyof typeof DocumentFileType]
+
+
+export const MediaType = {
+  VIDEO: 'VIDEO',
+  PDF: 'PDF',
+  IMAGE: 'IMAGE'
+} as const
+
+export type MediaType = (typeof MediaType)[keyof typeof MediaType]

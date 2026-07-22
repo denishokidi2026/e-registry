@@ -1,15 +1,14 @@
 import { DataTableColumnHeader } from "@/components/data-table/data-table-column-header";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { ButtonGroup } from "@/components/ui/button-group";
 import { IncomingMailData } from "@/lib/types";
 import { formatNumber } from "@/lib/utils";
 import { ColumnDef } from "@tanstack/react-table";
 import { differenceInDays, formatDate } from "date-fns";
-import { ArrowUpRight, Edit3Icon, SendIcon } from "lucide-react";
+import { MoreVerticalIcon } from "lucide-react";
 import CellClient from "../client/cell-client";
 import CellDocument from "../document/cell-document";
-import ButtonAddEditIncomingMailForm from "./button-add-edit-incoming-mail-form";
+import CellOriginatingOrganization from "../originating-organization/cell-originating-organization";
+import DropDownMenuIncomingMail from "./drop-down-menu-incoming-mail";
 
 export const useIncomingMailsColumns: ColumnDef<IncomingMailData>[] = [
   {
@@ -37,12 +36,10 @@ export const useIncomingMailsColumns: ColumnDef<IncomingMailData>[] = [
         document: { originatingOrganization },
       } = row.original;
       if (!originatingOrganization) return "Not defined";
-      const { name, postalAddress } = originatingOrganization;
       return (
-        <div>
-          <div>{name}</div>
-          <div className="text-muted-foreground text-xs">{postalAddress}</div>
-        </div>
+        <CellOriginatingOrganization
+          originatingOrganization={originatingOrganization}
+        />
       );
     },
   },
@@ -50,7 +47,7 @@ export const useIncomingMailsColumns: ColumnDef<IncomingMailData>[] = [
   {
     accessorKey: "document.subject",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Correspondence/ document" />
+      <DataTableColumnHeader column={column} title="Correspondence" />
     ),
     cell: ({ row }) => <CellDocument incomingMail={row.original} />,
   },
@@ -71,7 +68,7 @@ export const useIncomingMailsColumns: ColumnDef<IncomingMailData>[] = [
   {
     accessorKey: "sender.user.name",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Sent by" />
+      <DataTableColumnHeader column={column} title="Delivered by" />
     ),
     cell: ({ row }) => (
       <CellClient client={{ ...row.original.sender, clientType: "SENDER" }} />
@@ -80,7 +77,7 @@ export const useIncomingMailsColumns: ColumnDef<IncomingMailData>[] = [
   {
     accessorKey: "receiver.user.name",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Received By Officer" />
+      <DataTableColumnHeader column={column} title="Received By" />
     ),
     cell: ({ row }) => (
       <CellClient
@@ -118,11 +115,10 @@ export const useIncomingMailsColumns: ColumnDef<IncomingMailData>[] = [
 
       return (
         <div>
-          <span>{formatDate(row.original.createdAt, "PPPP")}</span>
+          <span>{formatDate(row.original.createdAt, "PP")}</span>
           {isUpdated && (
             <div className="text-muted-foreground text-xs">
-              (updated,{" "}
-              <span>{formatDate(row.original.updatedAt, "PPPP")}</span>)
+              (updated, <span>{formatDate(row.original.updatedAt, "PP")}</span>)
             </div>
           )}
         </div>
@@ -141,22 +137,14 @@ export const useIncomingMailsColumns: ColumnDef<IncomingMailData>[] = [
     cell: ({ row }) => {
       const incomingMail = row.original;
       return (
-        <ButtonGroup className="">
-          <Button variant={"default"}>
-            <SendIcon />
-            Dispatch
-          </Button>
-          <ButtonAddEditIncomingMailForm
-            variant={"outline"}
-            incomingMail={incomingMail}
-          >
-            <Edit3Icon />
-            Edit
-          </ButtonAddEditIncomingMailForm>
-          <Button variant={"outline"}>
-            View <ArrowUpRight />
-          </Button>
-        </ButtonGroup>
+        <DropDownMenuIncomingMail
+          incomingMail={incomingMail}
+          variant={"ghost"}
+          size={"icon"}
+        >
+          <MoreVerticalIcon />
+          <span className="sr-only">View more</span>
+        </DropDownMenuIncomingMail>
       );
     },
   },

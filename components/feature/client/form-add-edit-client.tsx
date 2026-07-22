@@ -1,11 +1,11 @@
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormFooter,
   FormItem,
   FormLabel,
+  FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import LoadingButton from "@/components/ui/loading-button";
@@ -20,15 +20,17 @@ import { ClientData } from "@/lib/types";
 import { clientSchema, ClientSchema } from "@/lib/validation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import FieldDocumentFile from "../document-file/field-document-file";
 import { useUpsertClientMutation } from "./mutation";
 
 interface Props {
   client?: ClientData;
   showFileNumber?: boolean;
   clientType: ClientType;
-
   open: boolean;
   setOpen: (open: boolean) => void;
+  initialValue?: string;
+  onClientAdded: (client: ClientData) => void;
 }
 export default function FormAddEditClient({
   client,
@@ -36,6 +38,8 @@ export default function FormAddEditClient({
   open,
   setOpen,
   clientType,
+  initialValue,
+  onClientAdded,
 }: Props) {
   const form = useForm<ClientSchema>({
     resolver: zodResolver(clientSchema),
@@ -44,20 +48,23 @@ export default function FormAddEditClient({
       user: {
         id: client?.user.id || "",
         role: client?.user.role || "USER",
-        name: client?.user.name || "",
+        name: client?.user.name || initialValue || "",
         title: client?.user.title || "",
         contact: client?.user.contact || "",
         email: client?.user.email || "",
       }!,
       clientType: client?.clientType || clientType,
-      fileNumber: client?.fileNumber || "",
+      documentFile: null,
     },
   });
 
   const { mutate, isPending } = useUpsertClientMutation();
   function submitForm(data: ClientSchema) {
     mutate(data, {
-      onSuccess: () => setOpen(false),
+      onSuccess: (data) => {
+        setOpen(false);
+        onClientAdded(data);
+      },
     });
   }
 
@@ -71,7 +78,6 @@ export default function FormAddEditClient({
         </SheetHeader>
         <div className="h-svh px-4">
           <Form {...form}>
-            {/* <pre>{JSON.stringify(form.formState.errors, null, 2)}</pre> */}
             <form
               onSubmit={form.handleSubmit(submitForm)}
               className="space-y-4"
@@ -85,7 +91,7 @@ export default function FormAddEditClient({
                     <FormControl>
                       <Input placeholder="e.g., Okidi Denish" {...field} />
                     </FormControl>
-                    <FormDescription />
+                    <FormMessage />
                   </FormItem>
                 )}
               />
@@ -98,24 +104,12 @@ export default function FormAddEditClient({
                     <FormControl>
                       <Input placeholder="e.g., IT officer" {...field} />
                     </FormControl>
-                    <FormDescription />
+                    <FormMessage />
                   </FormItem>
                 )}
               />
               {showFileNumber && (
-                <FormField
-                  control={form.control}
-                  name={"fileNumber"}
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>File number</FormLabel>
-                      <FormControl>
-                        <Input placeholder="e.g., CR/20206/004" {...field} />
-                      </FormControl>
-                      <FormDescription />
-                    </FormItem>
-                  )}
-                />
+                <FieldDocumentFile form={form} name="documentFile" required />
               )}
               <FormField
                 control={form.control}
@@ -131,7 +125,7 @@ export default function FormAddEditClient({
                         value={field.value!}
                       />
                     </FormControl>
-                    <FormDescription />
+                    <FormMessage />
                   </FormItem>
                 )}
               />
@@ -149,7 +143,7 @@ export default function FormAddEditClient({
                         value={field.value!}
                       />
                     </FormControl>
-                    <FormDescription />
+                    <FormMessage />
                   </FormItem>
                 )}
               />

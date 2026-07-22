@@ -26,70 +26,70 @@ export type AggregateDocument = {
 
 export type DocumentMinAggregateOutputType = {
   id: string | null
-  fileClassification: string | null
   subject: string | null
   dateOnLetter: Date | null
   dateReceived: Date | null
   originatingOrganizationId: string | null
   issue: string | null
   clientId: string | null
+  documentFileId: string | null
 }
 
 export type DocumentMaxAggregateOutputType = {
   id: string | null
-  fileClassification: string | null
   subject: string | null
   dateOnLetter: Date | null
   dateReceived: Date | null
   originatingOrganizationId: string | null
   issue: string | null
   clientId: string | null
+  documentFileId: string | null
 }
 
 export type DocumentCountAggregateOutputType = {
   id: number
-  fileClassification: number
   subject: number
   dateOnLetter: number
   dateReceived: number
   originatingOrganizationId: number
   issue: number
   clientId: number
+  documentFileId: number
   _all: number
 }
 
 
 export type DocumentMinAggregateInputType = {
   id?: true
-  fileClassification?: true
   subject?: true
   dateOnLetter?: true
   dateReceived?: true
   originatingOrganizationId?: true
   issue?: true
   clientId?: true
+  documentFileId?: true
 }
 
 export type DocumentMaxAggregateInputType = {
   id?: true
-  fileClassification?: true
   subject?: true
   dateOnLetter?: true
   dateReceived?: true
   originatingOrganizationId?: true
   issue?: true
   clientId?: true
+  documentFileId?: true
 }
 
 export type DocumentCountAggregateInputType = {
   id?: true
-  fileClassification?: true
   subject?: true
   dateOnLetter?: true
   dateReceived?: true
   originatingOrganizationId?: true
   issue?: true
   clientId?: true
+  documentFileId?: true
   _all?: true
 }
 
@@ -167,13 +167,13 @@ export type DocumentGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 
 export type DocumentGroupByOutputType = {
   id: string
-  fileClassification: string
   subject: string
   dateOnLetter: Date
   dateReceived: Date
   originatingOrganizationId: string | null
   issue: string | null
   clientId: string | null
+  documentFileId: string | null
   _count: DocumentCountAggregateOutputType | null
   _min: DocumentMinAggregateOutputType | null
   _max: DocumentMaxAggregateOutputType | null
@@ -199,34 +199,38 @@ export type DocumentWhereInput = {
   OR?: Prisma.DocumentWhereInput[]
   NOT?: Prisma.DocumentWhereInput | Prisma.DocumentWhereInput[]
   id?: Prisma.StringFilter<"Document"> | string
-  fileClassification?: Prisma.StringFilter<"Document"> | string
   subject?: Prisma.StringFilter<"Document"> | string
   dateOnLetter?: Prisma.DateTimeFilter<"Document"> | Date | string
   dateReceived?: Prisma.DateTimeFilter<"Document"> | Date | string
   originatingOrganizationId?: Prisma.StringNullableFilter<"Document"> | string | null
   issue?: Prisma.StringNullableFilter<"Document"> | string | null
   clientId?: Prisma.StringNullableFilter<"Document"> | string | null
+  documentFileId?: Prisma.StringNullableFilter<"Document"> | string | null
   originatingOrganization?: Prisma.XOR<Prisma.OriginatingOrganizationNullableScalarRelationFilter, Prisma.OriginatingOrganizationWhereInput> | null
   blackMinutings?: Prisma.BlackMinutingListRelationFilter
   incomingMails?: Prisma.IncomingMailListRelationFilter
   outgoingMails?: Prisma.OutgoingMailListRelationFilter
   addressee?: Prisma.XOR<Prisma.ClientNullableScalarRelationFilter, Prisma.ClientWhereInput> | null
+  medias?: Prisma.MediaListRelationFilter
+  documentFile?: Prisma.XOR<Prisma.DocumentFileNullableScalarRelationFilter, Prisma.DocumentFileWhereInput> | null
 }
 
 export type DocumentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  fileClassification?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   dateOnLetter?: Prisma.SortOrder
   dateReceived?: Prisma.SortOrder
   originatingOrganizationId?: Prisma.SortOrderInput | Prisma.SortOrder
   issue?: Prisma.SortOrderInput | Prisma.SortOrder
   clientId?: Prisma.SortOrderInput | Prisma.SortOrder
+  documentFileId?: Prisma.SortOrderInput | Prisma.SortOrder
   originatingOrganization?: Prisma.OriginatingOrganizationOrderByWithRelationInput
   blackMinutings?: Prisma.BlackMinutingOrderByRelationAggregateInput
   incomingMails?: Prisma.IncomingMailOrderByRelationAggregateInput
   outgoingMails?: Prisma.OutgoingMailOrderByRelationAggregateInput
   addressee?: Prisma.ClientOrderByWithRelationInput
+  medias?: Prisma.MediaOrderByRelationAggregateInput
+  documentFile?: Prisma.DocumentFileOrderByWithRelationInput
 }
 
 export type DocumentWhereUniqueInput = Prisma.AtLeast<{
@@ -234,29 +238,31 @@ export type DocumentWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.DocumentWhereInput | Prisma.DocumentWhereInput[]
   OR?: Prisma.DocumentWhereInput[]
   NOT?: Prisma.DocumentWhereInput | Prisma.DocumentWhereInput[]
-  fileClassification?: Prisma.StringFilter<"Document"> | string
   subject?: Prisma.StringFilter<"Document"> | string
   dateOnLetter?: Prisma.DateTimeFilter<"Document"> | Date | string
   dateReceived?: Prisma.DateTimeFilter<"Document"> | Date | string
   originatingOrganizationId?: Prisma.StringNullableFilter<"Document"> | string | null
   issue?: Prisma.StringNullableFilter<"Document"> | string | null
   clientId?: Prisma.StringNullableFilter<"Document"> | string | null
+  documentFileId?: Prisma.StringNullableFilter<"Document"> | string | null
   originatingOrganization?: Prisma.XOR<Prisma.OriginatingOrganizationNullableScalarRelationFilter, Prisma.OriginatingOrganizationWhereInput> | null
   blackMinutings?: Prisma.BlackMinutingListRelationFilter
   incomingMails?: Prisma.IncomingMailListRelationFilter
   outgoingMails?: Prisma.OutgoingMailListRelationFilter
   addressee?: Prisma.XOR<Prisma.ClientNullableScalarRelationFilter, Prisma.ClientWhereInput> | null
+  medias?: Prisma.MediaListRelationFilter
+  documentFile?: Prisma.XOR<Prisma.DocumentFileNullableScalarRelationFilter, Prisma.DocumentFileWhereInput> | null
 }, "id">
 
 export type DocumentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  fileClassification?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   dateOnLetter?: Prisma.SortOrder
   dateReceived?: Prisma.SortOrder
   originatingOrganizationId?: Prisma.SortOrderInput | Prisma.SortOrder
   issue?: Prisma.SortOrderInput | Prisma.SortOrder
   clientId?: Prisma.SortOrderInput | Prisma.SortOrder
+  documentFileId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.DocumentCountOrderByAggregateInput
   _max?: Prisma.DocumentMaxOrderByAggregateInput
   _min?: Prisma.DocumentMinOrderByAggregateInput
@@ -267,18 +273,17 @@ export type DocumentScalarWhereWithAggregatesInput = {
   OR?: Prisma.DocumentScalarWhereWithAggregatesInput[]
   NOT?: Prisma.DocumentScalarWhereWithAggregatesInput | Prisma.DocumentScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Document"> | string
-  fileClassification?: Prisma.StringWithAggregatesFilter<"Document"> | string
   subject?: Prisma.StringWithAggregatesFilter<"Document"> | string
   dateOnLetter?: Prisma.DateTimeWithAggregatesFilter<"Document"> | Date | string
   dateReceived?: Prisma.DateTimeWithAggregatesFilter<"Document"> | Date | string
   originatingOrganizationId?: Prisma.StringNullableWithAggregatesFilter<"Document"> | string | null
   issue?: Prisma.StringNullableWithAggregatesFilter<"Document"> | string | null
   clientId?: Prisma.StringNullableWithAggregatesFilter<"Document"> | string | null
+  documentFileId?: Prisma.StringNullableWithAggregatesFilter<"Document"> | string | null
 }
 
 export type DocumentCreateInput = {
   id?: string
-  fileClassification: string
   subject: string
   dateOnLetter: Date | string
   dateReceived?: Date | string
@@ -288,25 +293,27 @@ export type DocumentCreateInput = {
   incomingMails?: Prisma.IncomingMailCreateNestedManyWithoutDocumentInput
   outgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutDocumentInput
   addressee?: Prisma.ClientCreateNestedOneWithoutDocumentsInput
+  medias?: Prisma.MediaCreateNestedManyWithoutDocumentInput
+  documentFile?: Prisma.DocumentFileCreateNestedOneWithoutDocumentsInput
 }
 
 export type DocumentUncheckedCreateInput = {
   id?: string
-  fileClassification: string
   subject: string
   dateOnLetter: Date | string
   dateReceived?: Date | string
   originatingOrganizationId?: string | null
   issue?: string | null
   clientId?: string | null
+  documentFileId?: string | null
   blackMinutings?: Prisma.BlackMinutingUncheckedCreateNestedManyWithoutDocumentInput
   incomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutDocumentInput
   outgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutDocumentInput
+  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutDocumentInput
 }
 
 export type DocumentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fileClassification?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -316,36 +323,38 @@ export type DocumentUpdateInput = {
   incomingMails?: Prisma.IncomingMailUpdateManyWithoutDocumentNestedInput
   outgoingMails?: Prisma.OutgoingMailUpdateManyWithoutDocumentNestedInput
   addressee?: Prisma.ClientUpdateOneWithoutDocumentsNestedInput
+  medias?: Prisma.MediaUpdateManyWithoutDocumentNestedInput
+  documentFile?: Prisma.DocumentFileUpdateOneWithoutDocumentsNestedInput
 }
 
 export type DocumentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fileClassification?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   originatingOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   blackMinutings?: Prisma.BlackMinutingUncheckedUpdateManyWithoutDocumentNestedInput
   incomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutDocumentNestedInput
   outgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutDocumentNestedInput
+  medias?: Prisma.MediaUncheckedUpdateManyWithoutDocumentNestedInput
 }
 
 export type DocumentCreateManyInput = {
   id?: string
-  fileClassification: string
   subject: string
   dateOnLetter: Date | string
   dateReceived?: Date | string
   originatingOrganizationId?: string | null
   issue?: string | null
   clientId?: string | null
+  documentFileId?: string | null
 }
 
 export type DocumentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fileClassification?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -354,13 +363,13 @@ export type DocumentUpdateManyMutationInput = {
 
 export type DocumentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fileClassification?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   originatingOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type DocumentListRelationFilter = {
@@ -375,35 +384,35 @@ export type DocumentOrderByRelationAggregateInput = {
 
 export type DocumentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  fileClassification?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   dateOnLetter?: Prisma.SortOrder
   dateReceived?: Prisma.SortOrder
   originatingOrganizationId?: Prisma.SortOrder
   issue?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
+  documentFileId?: Prisma.SortOrder
 }
 
 export type DocumentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  fileClassification?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   dateOnLetter?: Prisma.SortOrder
   dateReceived?: Prisma.SortOrder
   originatingOrganizationId?: Prisma.SortOrder
   issue?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
+  documentFileId?: Prisma.SortOrder
 }
 
 export type DocumentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  fileClassification?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   dateOnLetter?: Prisma.SortOrder
   dateReceived?: Prisma.SortOrder
   originatingOrganizationId?: Prisma.SortOrder
   issue?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
+  documentFileId?: Prisma.SortOrder
 }
 
 export type DocumentNullableScalarRelationFilter = {
@@ -458,8 +467,62 @@ export type DocumentUncheckedUpdateManyWithoutAddresseeNestedInput = {
   deleteMany?: Prisma.DocumentScalarWhereInput | Prisma.DocumentScalarWhereInput[]
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
+export type DocumentCreateNestedManyWithoutDocumentFileInput = {
+  create?: Prisma.XOR<Prisma.DocumentCreateWithoutDocumentFileInput, Prisma.DocumentUncheckedCreateWithoutDocumentFileInput> | Prisma.DocumentCreateWithoutDocumentFileInput[] | Prisma.DocumentUncheckedCreateWithoutDocumentFileInput[]
+  connectOrCreate?: Prisma.DocumentCreateOrConnectWithoutDocumentFileInput | Prisma.DocumentCreateOrConnectWithoutDocumentFileInput[]
+  createMany?: Prisma.DocumentCreateManyDocumentFileInputEnvelope
+  connect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+}
+
+export type DocumentUncheckedCreateNestedManyWithoutDocumentFileInput = {
+  create?: Prisma.XOR<Prisma.DocumentCreateWithoutDocumentFileInput, Prisma.DocumentUncheckedCreateWithoutDocumentFileInput> | Prisma.DocumentCreateWithoutDocumentFileInput[] | Prisma.DocumentUncheckedCreateWithoutDocumentFileInput[]
+  connectOrCreate?: Prisma.DocumentCreateOrConnectWithoutDocumentFileInput | Prisma.DocumentCreateOrConnectWithoutDocumentFileInput[]
+  createMany?: Prisma.DocumentCreateManyDocumentFileInputEnvelope
+  connect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+}
+
+export type DocumentUpdateManyWithoutDocumentFileNestedInput = {
+  create?: Prisma.XOR<Prisma.DocumentCreateWithoutDocumentFileInput, Prisma.DocumentUncheckedCreateWithoutDocumentFileInput> | Prisma.DocumentCreateWithoutDocumentFileInput[] | Prisma.DocumentUncheckedCreateWithoutDocumentFileInput[]
+  connectOrCreate?: Prisma.DocumentCreateOrConnectWithoutDocumentFileInput | Prisma.DocumentCreateOrConnectWithoutDocumentFileInput[]
+  upsert?: Prisma.DocumentUpsertWithWhereUniqueWithoutDocumentFileInput | Prisma.DocumentUpsertWithWhereUniqueWithoutDocumentFileInput[]
+  createMany?: Prisma.DocumentCreateManyDocumentFileInputEnvelope
+  set?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  disconnect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  delete?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  connect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  update?: Prisma.DocumentUpdateWithWhereUniqueWithoutDocumentFileInput | Prisma.DocumentUpdateWithWhereUniqueWithoutDocumentFileInput[]
+  updateMany?: Prisma.DocumentUpdateManyWithWhereWithoutDocumentFileInput | Prisma.DocumentUpdateManyWithWhereWithoutDocumentFileInput[]
+  deleteMany?: Prisma.DocumentScalarWhereInput | Prisma.DocumentScalarWhereInput[]
+}
+
+export type DocumentUncheckedUpdateManyWithoutDocumentFileNestedInput = {
+  create?: Prisma.XOR<Prisma.DocumentCreateWithoutDocumentFileInput, Prisma.DocumentUncheckedCreateWithoutDocumentFileInput> | Prisma.DocumentCreateWithoutDocumentFileInput[] | Prisma.DocumentUncheckedCreateWithoutDocumentFileInput[]
+  connectOrCreate?: Prisma.DocumentCreateOrConnectWithoutDocumentFileInput | Prisma.DocumentCreateOrConnectWithoutDocumentFileInput[]
+  upsert?: Prisma.DocumentUpsertWithWhereUniqueWithoutDocumentFileInput | Prisma.DocumentUpsertWithWhereUniqueWithoutDocumentFileInput[]
+  createMany?: Prisma.DocumentCreateManyDocumentFileInputEnvelope
+  set?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  disconnect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  delete?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  connect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  update?: Prisma.DocumentUpdateWithWhereUniqueWithoutDocumentFileInput | Prisma.DocumentUpdateWithWhereUniqueWithoutDocumentFileInput[]
+  updateMany?: Prisma.DocumentUpdateManyWithWhereWithoutDocumentFileInput | Prisma.DocumentUpdateManyWithWhereWithoutDocumentFileInput[]
+  deleteMany?: Prisma.DocumentScalarWhereInput | Prisma.DocumentScalarWhereInput[]
+}
+
+export type DocumentCreateNestedOneWithoutMediasInput = {
+  create?: Prisma.XOR<Prisma.DocumentCreateWithoutMediasInput, Prisma.DocumentUncheckedCreateWithoutMediasInput>
+  connectOrCreate?: Prisma.DocumentCreateOrConnectWithoutMediasInput
+  connect?: Prisma.DocumentWhereUniqueInput
+}
+
+export type DocumentUpdateOneWithoutMediasNestedInput = {
+  create?: Prisma.XOR<Prisma.DocumentCreateWithoutMediasInput, Prisma.DocumentUncheckedCreateWithoutMediasInput>
+  connectOrCreate?: Prisma.DocumentCreateOrConnectWithoutMediasInput
+  upsert?: Prisma.DocumentUpsertWithoutMediasInput
+  disconnect?: Prisma.DocumentWhereInput | boolean
+  delete?: Prisma.DocumentWhereInput | boolean
+  connect?: Prisma.DocumentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DocumentUpdateToOneWithWhereWithoutMediasInput, Prisma.DocumentUpdateWithoutMediasInput>, Prisma.DocumentUncheckedUpdateWithoutMediasInput>
 }
 
 export type DocumentCreateNestedOneWithoutBlackMinutingsInput = {
@@ -550,7 +613,6 @@ export type DocumentUpdateOneRequiredWithoutOutgoingMailsNestedInput = {
 
 export type DocumentCreateWithoutAddresseeInput = {
   id?: string
-  fileClassification: string
   subject: string
   dateOnLetter: Date | string
   dateReceived?: Date | string
@@ -559,19 +621,22 @@ export type DocumentCreateWithoutAddresseeInput = {
   blackMinutings?: Prisma.BlackMinutingCreateNestedManyWithoutDocumentInput
   incomingMails?: Prisma.IncomingMailCreateNestedManyWithoutDocumentInput
   outgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutDocumentInput
+  medias?: Prisma.MediaCreateNestedManyWithoutDocumentInput
+  documentFile?: Prisma.DocumentFileCreateNestedOneWithoutDocumentsInput
 }
 
 export type DocumentUncheckedCreateWithoutAddresseeInput = {
   id?: string
-  fileClassification: string
   subject: string
   dateOnLetter: Date | string
   dateReceived?: Date | string
   originatingOrganizationId?: string | null
   issue?: string | null
+  documentFileId?: string | null
   blackMinutings?: Prisma.BlackMinutingUncheckedCreateNestedManyWithoutDocumentInput
   incomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutDocumentInput
   outgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutDocumentInput
+  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutDocumentInput
 }
 
 export type DocumentCreateOrConnectWithoutAddresseeInput = {
@@ -605,18 +670,143 @@ export type DocumentScalarWhereInput = {
   OR?: Prisma.DocumentScalarWhereInput[]
   NOT?: Prisma.DocumentScalarWhereInput | Prisma.DocumentScalarWhereInput[]
   id?: Prisma.StringFilter<"Document"> | string
-  fileClassification?: Prisma.StringFilter<"Document"> | string
   subject?: Prisma.StringFilter<"Document"> | string
   dateOnLetter?: Prisma.DateTimeFilter<"Document"> | Date | string
   dateReceived?: Prisma.DateTimeFilter<"Document"> | Date | string
   originatingOrganizationId?: Prisma.StringNullableFilter<"Document"> | string | null
   issue?: Prisma.StringNullableFilter<"Document"> | string | null
   clientId?: Prisma.StringNullableFilter<"Document"> | string | null
+  documentFileId?: Prisma.StringNullableFilter<"Document"> | string | null
+}
+
+export type DocumentCreateWithoutDocumentFileInput = {
+  id?: string
+  subject: string
+  dateOnLetter: Date | string
+  dateReceived?: Date | string
+  issue?: string | null
+  originatingOrganization?: Prisma.OriginatingOrganizationCreateNestedOneWithoutDocumentsInput
+  blackMinutings?: Prisma.BlackMinutingCreateNestedManyWithoutDocumentInput
+  incomingMails?: Prisma.IncomingMailCreateNestedManyWithoutDocumentInput
+  outgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutDocumentInput
+  addressee?: Prisma.ClientCreateNestedOneWithoutDocumentsInput
+  medias?: Prisma.MediaCreateNestedManyWithoutDocumentInput
+}
+
+export type DocumentUncheckedCreateWithoutDocumentFileInput = {
+  id?: string
+  subject: string
+  dateOnLetter: Date | string
+  dateReceived?: Date | string
+  originatingOrganizationId?: string | null
+  issue?: string | null
+  clientId?: string | null
+  blackMinutings?: Prisma.BlackMinutingUncheckedCreateNestedManyWithoutDocumentInput
+  incomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutDocumentInput
+  outgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutDocumentInput
+  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutDocumentInput
+}
+
+export type DocumentCreateOrConnectWithoutDocumentFileInput = {
+  where: Prisma.DocumentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DocumentCreateWithoutDocumentFileInput, Prisma.DocumentUncheckedCreateWithoutDocumentFileInput>
+}
+
+export type DocumentCreateManyDocumentFileInputEnvelope = {
+  data: Prisma.DocumentCreateManyDocumentFileInput | Prisma.DocumentCreateManyDocumentFileInput[]
+  skipDuplicates?: boolean
+}
+
+export type DocumentUpsertWithWhereUniqueWithoutDocumentFileInput = {
+  where: Prisma.DocumentWhereUniqueInput
+  update: Prisma.XOR<Prisma.DocumentUpdateWithoutDocumentFileInput, Prisma.DocumentUncheckedUpdateWithoutDocumentFileInput>
+  create: Prisma.XOR<Prisma.DocumentCreateWithoutDocumentFileInput, Prisma.DocumentUncheckedCreateWithoutDocumentFileInput>
+}
+
+export type DocumentUpdateWithWhereUniqueWithoutDocumentFileInput = {
+  where: Prisma.DocumentWhereUniqueInput
+  data: Prisma.XOR<Prisma.DocumentUpdateWithoutDocumentFileInput, Prisma.DocumentUncheckedUpdateWithoutDocumentFileInput>
+}
+
+export type DocumentUpdateManyWithWhereWithoutDocumentFileInput = {
+  where: Prisma.DocumentScalarWhereInput
+  data: Prisma.XOR<Prisma.DocumentUpdateManyMutationInput, Prisma.DocumentUncheckedUpdateManyWithoutDocumentFileInput>
+}
+
+export type DocumentCreateWithoutMediasInput = {
+  id?: string
+  subject: string
+  dateOnLetter: Date | string
+  dateReceived?: Date | string
+  issue?: string | null
+  originatingOrganization?: Prisma.OriginatingOrganizationCreateNestedOneWithoutDocumentsInput
+  blackMinutings?: Prisma.BlackMinutingCreateNestedManyWithoutDocumentInput
+  incomingMails?: Prisma.IncomingMailCreateNestedManyWithoutDocumentInput
+  outgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutDocumentInput
+  addressee?: Prisma.ClientCreateNestedOneWithoutDocumentsInput
+  documentFile?: Prisma.DocumentFileCreateNestedOneWithoutDocumentsInput
+}
+
+export type DocumentUncheckedCreateWithoutMediasInput = {
+  id?: string
+  subject: string
+  dateOnLetter: Date | string
+  dateReceived?: Date | string
+  originatingOrganizationId?: string | null
+  issue?: string | null
+  clientId?: string | null
+  documentFileId?: string | null
+  blackMinutings?: Prisma.BlackMinutingUncheckedCreateNestedManyWithoutDocumentInput
+  incomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutDocumentInput
+  outgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutDocumentInput
+}
+
+export type DocumentCreateOrConnectWithoutMediasInput = {
+  where: Prisma.DocumentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DocumentCreateWithoutMediasInput, Prisma.DocumentUncheckedCreateWithoutMediasInput>
+}
+
+export type DocumentUpsertWithoutMediasInput = {
+  update: Prisma.XOR<Prisma.DocumentUpdateWithoutMediasInput, Prisma.DocumentUncheckedUpdateWithoutMediasInput>
+  create: Prisma.XOR<Prisma.DocumentCreateWithoutMediasInput, Prisma.DocumentUncheckedCreateWithoutMediasInput>
+  where?: Prisma.DocumentWhereInput
+}
+
+export type DocumentUpdateToOneWithWhereWithoutMediasInput = {
+  where?: Prisma.DocumentWhereInput
+  data: Prisma.XOR<Prisma.DocumentUpdateWithoutMediasInput, Prisma.DocumentUncheckedUpdateWithoutMediasInput>
+}
+
+export type DocumentUpdateWithoutMediasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  issue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originatingOrganization?: Prisma.OriginatingOrganizationUpdateOneWithoutDocumentsNestedInput
+  blackMinutings?: Prisma.BlackMinutingUpdateManyWithoutDocumentNestedInput
+  incomingMails?: Prisma.IncomingMailUpdateManyWithoutDocumentNestedInput
+  outgoingMails?: Prisma.OutgoingMailUpdateManyWithoutDocumentNestedInput
+  addressee?: Prisma.ClientUpdateOneWithoutDocumentsNestedInput
+  documentFile?: Prisma.DocumentFileUpdateOneWithoutDocumentsNestedInput
+}
+
+export type DocumentUncheckedUpdateWithoutMediasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  originatingOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blackMinutings?: Prisma.BlackMinutingUncheckedUpdateManyWithoutDocumentNestedInput
+  incomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutDocumentNestedInput
+  outgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutDocumentNestedInput
 }
 
 export type DocumentCreateWithoutBlackMinutingsInput = {
   id?: string
-  fileClassification: string
   subject: string
   dateOnLetter: Date | string
   dateReceived?: Date | string
@@ -625,19 +815,22 @@ export type DocumentCreateWithoutBlackMinutingsInput = {
   incomingMails?: Prisma.IncomingMailCreateNestedManyWithoutDocumentInput
   outgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutDocumentInput
   addressee?: Prisma.ClientCreateNestedOneWithoutDocumentsInput
+  medias?: Prisma.MediaCreateNestedManyWithoutDocumentInput
+  documentFile?: Prisma.DocumentFileCreateNestedOneWithoutDocumentsInput
 }
 
 export type DocumentUncheckedCreateWithoutBlackMinutingsInput = {
   id?: string
-  fileClassification: string
   subject: string
   dateOnLetter: Date | string
   dateReceived?: Date | string
   originatingOrganizationId?: string | null
   issue?: string | null
   clientId?: string | null
+  documentFileId?: string | null
   incomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutDocumentInput
   outgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutDocumentInput
+  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutDocumentInput
 }
 
 export type DocumentCreateOrConnectWithoutBlackMinutingsInput = {
@@ -658,7 +851,6 @@ export type DocumentUpdateToOneWithWhereWithoutBlackMinutingsInput = {
 
 export type DocumentUpdateWithoutBlackMinutingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fileClassification?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -667,24 +859,26 @@ export type DocumentUpdateWithoutBlackMinutingsInput = {
   incomingMails?: Prisma.IncomingMailUpdateManyWithoutDocumentNestedInput
   outgoingMails?: Prisma.OutgoingMailUpdateManyWithoutDocumentNestedInput
   addressee?: Prisma.ClientUpdateOneWithoutDocumentsNestedInput
+  medias?: Prisma.MediaUpdateManyWithoutDocumentNestedInput
+  documentFile?: Prisma.DocumentFileUpdateOneWithoutDocumentsNestedInput
 }
 
 export type DocumentUncheckedUpdateWithoutBlackMinutingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fileClassification?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   originatingOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   incomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutDocumentNestedInput
   outgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutDocumentNestedInput
+  medias?: Prisma.MediaUncheckedUpdateManyWithoutDocumentNestedInput
 }
 
 export type DocumentCreateWithoutOriginatingOrganizationInput = {
   id?: string
-  fileClassification: string
   subject: string
   dateOnLetter: Date | string
   dateReceived?: Date | string
@@ -693,19 +887,22 @@ export type DocumentCreateWithoutOriginatingOrganizationInput = {
   incomingMails?: Prisma.IncomingMailCreateNestedManyWithoutDocumentInput
   outgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutDocumentInput
   addressee?: Prisma.ClientCreateNestedOneWithoutDocumentsInput
+  medias?: Prisma.MediaCreateNestedManyWithoutDocumentInput
+  documentFile?: Prisma.DocumentFileCreateNestedOneWithoutDocumentsInput
 }
 
 export type DocumentUncheckedCreateWithoutOriginatingOrganizationInput = {
   id?: string
-  fileClassification: string
   subject: string
   dateOnLetter: Date | string
   dateReceived?: Date | string
   issue?: string | null
   clientId?: string | null
+  documentFileId?: string | null
   blackMinutings?: Prisma.BlackMinutingUncheckedCreateNestedManyWithoutDocumentInput
   incomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutDocumentInput
   outgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutDocumentInput
+  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutDocumentInput
 }
 
 export type DocumentCreateOrConnectWithoutOriginatingOrganizationInput = {
@@ -736,7 +933,6 @@ export type DocumentUpdateManyWithWhereWithoutOriginatingOrganizationInput = {
 
 export type DocumentCreateWithoutIncomingMailsInput = {
   id?: string
-  fileClassification: string
   subject: string
   dateOnLetter: Date | string
   dateReceived?: Date | string
@@ -745,19 +941,22 @@ export type DocumentCreateWithoutIncomingMailsInput = {
   blackMinutings?: Prisma.BlackMinutingCreateNestedManyWithoutDocumentInput
   outgoingMails?: Prisma.OutgoingMailCreateNestedManyWithoutDocumentInput
   addressee?: Prisma.ClientCreateNestedOneWithoutDocumentsInput
+  medias?: Prisma.MediaCreateNestedManyWithoutDocumentInput
+  documentFile?: Prisma.DocumentFileCreateNestedOneWithoutDocumentsInput
 }
 
 export type DocumentUncheckedCreateWithoutIncomingMailsInput = {
   id?: string
-  fileClassification: string
   subject: string
   dateOnLetter: Date | string
   dateReceived?: Date | string
   originatingOrganizationId?: string | null
   issue?: string | null
   clientId?: string | null
+  documentFileId?: string | null
   blackMinutings?: Prisma.BlackMinutingUncheckedCreateNestedManyWithoutDocumentInput
   outgoingMails?: Prisma.OutgoingMailUncheckedCreateNestedManyWithoutDocumentInput
+  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutDocumentInput
 }
 
 export type DocumentCreateOrConnectWithoutIncomingMailsInput = {
@@ -778,7 +977,6 @@ export type DocumentUpdateToOneWithWhereWithoutIncomingMailsInput = {
 
 export type DocumentUpdateWithoutIncomingMailsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fileClassification?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -787,24 +985,26 @@ export type DocumentUpdateWithoutIncomingMailsInput = {
   blackMinutings?: Prisma.BlackMinutingUpdateManyWithoutDocumentNestedInput
   outgoingMails?: Prisma.OutgoingMailUpdateManyWithoutDocumentNestedInput
   addressee?: Prisma.ClientUpdateOneWithoutDocumentsNestedInput
+  medias?: Prisma.MediaUpdateManyWithoutDocumentNestedInput
+  documentFile?: Prisma.DocumentFileUpdateOneWithoutDocumentsNestedInput
 }
 
 export type DocumentUncheckedUpdateWithoutIncomingMailsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fileClassification?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   originatingOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   blackMinutings?: Prisma.BlackMinutingUncheckedUpdateManyWithoutDocumentNestedInput
   outgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutDocumentNestedInput
+  medias?: Prisma.MediaUncheckedUpdateManyWithoutDocumentNestedInput
 }
 
 export type DocumentCreateWithoutOutgoingMailsInput = {
   id?: string
-  fileClassification: string
   subject: string
   dateOnLetter: Date | string
   dateReceived?: Date | string
@@ -813,19 +1013,22 @@ export type DocumentCreateWithoutOutgoingMailsInput = {
   blackMinutings?: Prisma.BlackMinutingCreateNestedManyWithoutDocumentInput
   incomingMails?: Prisma.IncomingMailCreateNestedManyWithoutDocumentInput
   addressee?: Prisma.ClientCreateNestedOneWithoutDocumentsInput
+  medias?: Prisma.MediaCreateNestedManyWithoutDocumentInput
+  documentFile?: Prisma.DocumentFileCreateNestedOneWithoutDocumentsInput
 }
 
 export type DocumentUncheckedCreateWithoutOutgoingMailsInput = {
   id?: string
-  fileClassification: string
   subject: string
   dateOnLetter: Date | string
   dateReceived?: Date | string
   originatingOrganizationId?: string | null
   issue?: string | null
   clientId?: string | null
+  documentFileId?: string | null
   blackMinutings?: Prisma.BlackMinutingUncheckedCreateNestedManyWithoutDocumentInput
   incomingMails?: Prisma.IncomingMailUncheckedCreateNestedManyWithoutDocumentInput
+  medias?: Prisma.MediaUncheckedCreateNestedManyWithoutDocumentInput
 }
 
 export type DocumentCreateOrConnectWithoutOutgoingMailsInput = {
@@ -846,7 +1049,6 @@ export type DocumentUpdateToOneWithWhereWithoutOutgoingMailsInput = {
 
 export type DocumentUpdateWithoutOutgoingMailsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fileClassification?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -855,34 +1057,36 @@ export type DocumentUpdateWithoutOutgoingMailsInput = {
   blackMinutings?: Prisma.BlackMinutingUpdateManyWithoutDocumentNestedInput
   incomingMails?: Prisma.IncomingMailUpdateManyWithoutDocumentNestedInput
   addressee?: Prisma.ClientUpdateOneWithoutDocumentsNestedInput
+  medias?: Prisma.MediaUpdateManyWithoutDocumentNestedInput
+  documentFile?: Prisma.DocumentFileUpdateOneWithoutDocumentsNestedInput
 }
 
 export type DocumentUncheckedUpdateWithoutOutgoingMailsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fileClassification?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   originatingOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   blackMinutings?: Prisma.BlackMinutingUncheckedUpdateManyWithoutDocumentNestedInput
   incomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutDocumentNestedInput
+  medias?: Prisma.MediaUncheckedUpdateManyWithoutDocumentNestedInput
 }
 
 export type DocumentCreateManyAddresseeInput = {
   id?: string
-  fileClassification: string
   subject: string
   dateOnLetter: Date | string
   dateReceived?: Date | string
   originatingOrganizationId?: string | null
   issue?: string | null
+  documentFileId?: string | null
 }
 
 export type DocumentUpdateWithoutAddresseeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fileClassification?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -891,44 +1095,94 @@ export type DocumentUpdateWithoutAddresseeInput = {
   blackMinutings?: Prisma.BlackMinutingUpdateManyWithoutDocumentNestedInput
   incomingMails?: Prisma.IncomingMailUpdateManyWithoutDocumentNestedInput
   outgoingMails?: Prisma.OutgoingMailUpdateManyWithoutDocumentNestedInput
+  medias?: Prisma.MediaUpdateManyWithoutDocumentNestedInput
+  documentFile?: Prisma.DocumentFileUpdateOneWithoutDocumentsNestedInput
 }
 
 export type DocumentUncheckedUpdateWithoutAddresseeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fileClassification?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   originatingOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   blackMinutings?: Prisma.BlackMinutingUncheckedUpdateManyWithoutDocumentNestedInput
   incomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutDocumentNestedInput
   outgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutDocumentNestedInput
+  medias?: Prisma.MediaUncheckedUpdateManyWithoutDocumentNestedInput
 }
 
 export type DocumentUncheckedUpdateManyWithoutAddresseeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fileClassification?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   originatingOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type DocumentCreateManyDocumentFileInput = {
+  id?: string
+  subject: string
+  dateOnLetter: Date | string
+  dateReceived?: Date | string
+  originatingOrganizationId?: string | null
+  issue?: string | null
+  clientId?: string | null
+}
+
+export type DocumentUpdateWithoutDocumentFileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  issue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originatingOrganization?: Prisma.OriginatingOrganizationUpdateOneWithoutDocumentsNestedInput
+  blackMinutings?: Prisma.BlackMinutingUpdateManyWithoutDocumentNestedInput
+  incomingMails?: Prisma.IncomingMailUpdateManyWithoutDocumentNestedInput
+  outgoingMails?: Prisma.OutgoingMailUpdateManyWithoutDocumentNestedInput
+  addressee?: Prisma.ClientUpdateOneWithoutDocumentsNestedInput
+  medias?: Prisma.MediaUpdateManyWithoutDocumentNestedInput
+}
+
+export type DocumentUncheckedUpdateWithoutDocumentFileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  originatingOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blackMinutings?: Prisma.BlackMinutingUncheckedUpdateManyWithoutDocumentNestedInput
+  incomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutDocumentNestedInput
+  outgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutDocumentNestedInput
+  medias?: Prisma.MediaUncheckedUpdateManyWithoutDocumentNestedInput
+}
+
+export type DocumentUncheckedUpdateManyWithoutDocumentFileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  originatingOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type DocumentCreateManyOriginatingOrganizationInput = {
   id?: string
-  fileClassification: string
   subject: string
   dateOnLetter: Date | string
   dateReceived?: Date | string
   issue?: string | null
   clientId?: string | null
+  documentFileId?: string | null
 }
 
 export type DocumentUpdateWithoutOriginatingOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fileClassification?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -937,29 +1191,32 @@ export type DocumentUpdateWithoutOriginatingOrganizationInput = {
   incomingMails?: Prisma.IncomingMailUpdateManyWithoutDocumentNestedInput
   outgoingMails?: Prisma.OutgoingMailUpdateManyWithoutDocumentNestedInput
   addressee?: Prisma.ClientUpdateOneWithoutDocumentsNestedInput
+  medias?: Prisma.MediaUpdateManyWithoutDocumentNestedInput
+  documentFile?: Prisma.DocumentFileUpdateOneWithoutDocumentsNestedInput
 }
 
 export type DocumentUncheckedUpdateWithoutOriginatingOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fileClassification?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   blackMinutings?: Prisma.BlackMinutingUncheckedUpdateManyWithoutDocumentNestedInput
   incomingMails?: Prisma.IncomingMailUncheckedUpdateManyWithoutDocumentNestedInput
   outgoingMails?: Prisma.OutgoingMailUncheckedUpdateManyWithoutDocumentNestedInput
+  medias?: Prisma.MediaUncheckedUpdateManyWithoutDocumentNestedInput
 }
 
 export type DocumentUncheckedUpdateManyWithoutOriginatingOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fileClassification?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   dateOnLetter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dateReceived?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -971,12 +1228,14 @@ export type DocumentCountOutputType = {
   blackMinutings: number
   incomingMails: number
   outgoingMails: number
+  medias: number
 }
 
 export type DocumentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   blackMinutings?: boolean | DocumentCountOutputTypeCountBlackMinutingsArgs
   incomingMails?: boolean | DocumentCountOutputTypeCountIncomingMailsArgs
   outgoingMails?: boolean | DocumentCountOutputTypeCountOutgoingMailsArgs
+  medias?: boolean | DocumentCountOutputTypeCountMediasArgs
 }
 
 /**
@@ -1010,77 +1269,92 @@ export type DocumentCountOutputTypeCountOutgoingMailsArgs<ExtArgs extends runtim
   where?: Prisma.OutgoingMailWhereInput
 }
 
+/**
+ * DocumentCountOutputType without action
+ */
+export type DocumentCountOutputTypeCountMediasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MediaWhereInput
+}
+
 
 export type DocumentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  fileClassification?: boolean
   subject?: boolean
   dateOnLetter?: boolean
   dateReceived?: boolean
   originatingOrganizationId?: boolean
   issue?: boolean
   clientId?: boolean
+  documentFileId?: boolean
   originatingOrganization?: boolean | Prisma.Document$originatingOrganizationArgs<ExtArgs>
   blackMinutings?: boolean | Prisma.Document$blackMinutingsArgs<ExtArgs>
   incomingMails?: boolean | Prisma.Document$incomingMailsArgs<ExtArgs>
   outgoingMails?: boolean | Prisma.Document$outgoingMailsArgs<ExtArgs>
   addressee?: boolean | Prisma.Document$addresseeArgs<ExtArgs>
+  medias?: boolean | Prisma.Document$mediasArgs<ExtArgs>
+  documentFile?: boolean | Prisma.Document$documentFileArgs<ExtArgs>
   _count?: boolean | Prisma.DocumentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["document"]>
 
 export type DocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  fileClassification?: boolean
   subject?: boolean
   dateOnLetter?: boolean
   dateReceived?: boolean
   originatingOrganizationId?: boolean
   issue?: boolean
   clientId?: boolean
+  documentFileId?: boolean
   originatingOrganization?: boolean | Prisma.Document$originatingOrganizationArgs<ExtArgs>
   addressee?: boolean | Prisma.Document$addresseeArgs<ExtArgs>
+  documentFile?: boolean | Prisma.Document$documentFileArgs<ExtArgs>
 }, ExtArgs["result"]["document"]>
 
 export type DocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  fileClassification?: boolean
   subject?: boolean
   dateOnLetter?: boolean
   dateReceived?: boolean
   originatingOrganizationId?: boolean
   issue?: boolean
   clientId?: boolean
+  documentFileId?: boolean
   originatingOrganization?: boolean | Prisma.Document$originatingOrganizationArgs<ExtArgs>
   addressee?: boolean | Prisma.Document$addresseeArgs<ExtArgs>
+  documentFile?: boolean | Prisma.Document$documentFileArgs<ExtArgs>
 }, ExtArgs["result"]["document"]>
 
 export type DocumentSelectScalar = {
   id?: boolean
-  fileClassification?: boolean
   subject?: boolean
   dateOnLetter?: boolean
   dateReceived?: boolean
   originatingOrganizationId?: boolean
   issue?: boolean
   clientId?: boolean
+  documentFileId?: boolean
 }
 
-export type DocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fileClassification" | "subject" | "dateOnLetter" | "dateReceived" | "originatingOrganizationId" | "issue" | "clientId", ExtArgs["result"]["document"]>
+export type DocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "subject" | "dateOnLetter" | "dateReceived" | "originatingOrganizationId" | "issue" | "clientId" | "documentFileId", ExtArgs["result"]["document"]>
 export type DocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   originatingOrganization?: boolean | Prisma.Document$originatingOrganizationArgs<ExtArgs>
   blackMinutings?: boolean | Prisma.Document$blackMinutingsArgs<ExtArgs>
   incomingMails?: boolean | Prisma.Document$incomingMailsArgs<ExtArgs>
   outgoingMails?: boolean | Prisma.Document$outgoingMailsArgs<ExtArgs>
   addressee?: boolean | Prisma.Document$addresseeArgs<ExtArgs>
+  medias?: boolean | Prisma.Document$mediasArgs<ExtArgs>
+  documentFile?: boolean | Prisma.Document$documentFileArgs<ExtArgs>
   _count?: boolean | Prisma.DocumentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DocumentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   originatingOrganization?: boolean | Prisma.Document$originatingOrganizationArgs<ExtArgs>
   addressee?: boolean | Prisma.Document$addresseeArgs<ExtArgs>
+  documentFile?: boolean | Prisma.Document$documentFileArgs<ExtArgs>
 }
 export type DocumentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   originatingOrganization?: boolean | Prisma.Document$originatingOrganizationArgs<ExtArgs>
   addressee?: boolean | Prisma.Document$addresseeArgs<ExtArgs>
+  documentFile?: boolean | Prisma.Document$documentFileArgs<ExtArgs>
 }
 
 export type $DocumentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1091,16 +1365,18 @@ export type $DocumentPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     incomingMails: Prisma.$IncomingMailPayload<ExtArgs>[]
     outgoingMails: Prisma.$OutgoingMailPayload<ExtArgs>[]
     addressee: Prisma.$ClientPayload<ExtArgs> | null
+    medias: Prisma.$MediaPayload<ExtArgs>[]
+    documentFile: Prisma.$DocumentFilePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    fileClassification: string
     subject: string
     dateOnLetter: Date
     dateReceived: Date
     originatingOrganizationId: string | null
     issue: string | null
     clientId: string | null
+    documentFileId: string | null
   }, ExtArgs["result"]["document"]>
   composites: {}
 }
@@ -1500,6 +1776,8 @@ export interface Prisma__DocumentClient<T, Null = never, ExtArgs extends runtime
   incomingMails<T extends Prisma.Document$incomingMailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Document$incomingMailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IncomingMailPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   outgoingMails<T extends Prisma.Document$outgoingMailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Document$outgoingMailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutgoingMailPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   addressee<T extends Prisma.Document$addresseeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Document$addresseeArgs<ExtArgs>>): Prisma.Prisma__ClientClient<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  medias<T extends Prisma.Document$mediasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Document$mediasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  documentFile<T extends Prisma.Document$documentFileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Document$documentFileArgs<ExtArgs>>): Prisma.Prisma__DocumentFileClient<runtime.Types.Result.GetResult<Prisma.$DocumentFilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1530,13 +1808,13 @@ export interface Prisma__DocumentClient<T, Null = never, ExtArgs extends runtime
  */
 export interface DocumentFieldRefs {
   readonly id: Prisma.FieldRef<"Document", 'String'>
-  readonly fileClassification: Prisma.FieldRef<"Document", 'String'>
   readonly subject: Prisma.FieldRef<"Document", 'String'>
   readonly dateOnLetter: Prisma.FieldRef<"Document", 'DateTime'>
   readonly dateReceived: Prisma.FieldRef<"Document", 'DateTime'>
   readonly originatingOrganizationId: Prisma.FieldRef<"Document", 'String'>
   readonly issue: Prisma.FieldRef<"Document", 'String'>
   readonly clientId: Prisma.FieldRef<"Document", 'String'>
+  readonly documentFileId: Prisma.FieldRef<"Document", 'String'>
 }
     
 
@@ -2045,6 +2323,49 @@ export type Document$addresseeArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   include?: Prisma.ClientInclude<ExtArgs> | null
   where?: Prisma.ClientWhereInput
+}
+
+/**
+ * Document.medias
+ */
+export type Document$mediasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Media
+   */
+  select?: Prisma.MediaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Media
+   */
+  omit?: Prisma.MediaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MediaInclude<ExtArgs> | null
+  where?: Prisma.MediaWhereInput
+  orderBy?: Prisma.MediaOrderByWithRelationInput | Prisma.MediaOrderByWithRelationInput[]
+  cursor?: Prisma.MediaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MediaScalarFieldEnum | Prisma.MediaScalarFieldEnum[]
+}
+
+/**
+ * Document.documentFile
+ */
+export type Document$documentFileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DocumentFile
+   */
+  select?: Prisma.DocumentFileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DocumentFile
+   */
+  omit?: Prisma.DocumentFileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DocumentFileInclude<ExtArgs> | null
+  where?: Prisma.DocumentFileWhereInput
 }
 
 /**

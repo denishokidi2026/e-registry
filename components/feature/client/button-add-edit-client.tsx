@@ -11,12 +11,16 @@ interface Props extends ButtonProps {
   client?: ClientData;
   showFileNumber?: boolean;
   clientType: ClientType;
+  initialValue?: string;
+  onClientAdded: (client: ClientData) => void;
 }
 
 export default function ButtonAddEditClient({
   client,
   showFileNumber,
   clientType,
+  initialValue,
+  onClientAdded,
   ...props
 }: Props) {
   const [open, setOpen] = useState(false);
@@ -35,6 +39,8 @@ export default function ButtonAddEditClient({
         client={client}
         showFileNumber={showFileNumber}
         clientType={clientType}
+        onClientAdded={onClientAdded}
+        initialValue={initialValue}
       />
     </>
   );

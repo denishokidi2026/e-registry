@@ -49,23 +49,26 @@ export default function FieldDate<T extends FieldValues>({
         <FormItem>
           <FormLabel required={required}>{title}</FormLabel>
           <Popover open={open} onOpenChange={setOpen}>
-            <PopoverTrigger >
-              <FormControl>
-                <Button
-                  variant="outline"
-                  type="button"
-                  role="combobox"
-                  aria-expanded={open}
-                  disabled={disabled}
-                  className="w-full justify-between font-normal"
-                >
-                  {field.value
-                    ? formatDate(field.value, "PPPP")
-                    : (placeholder ?? "Select date")}
-                  <ChevronsUpDownIcon className="opacity-50" />
-                </Button>
-              </FormControl>
-            </PopoverTrigger>
+            <PopoverTrigger
+              render={
+                <FormControl>
+                  <Button
+                    variant="outline"
+                    type="button"
+                    role="combobox"
+                    aria-expanded={open}
+                    disabled={disabled}
+                    className="w-full justify-between font-normal"
+                  >
+                    {field.value
+                      ? formatDate(field.value, "PPPP")
+                      : (placeholder ?? "Select date")}
+                    <ChevronsUpDownIcon className="opacity-50" />
+                  </Button>
+                </FormControl>
+              }
+            />
+
             <PopoverContent
               className="w-auto overflow-hidden p-0"
               align="start"

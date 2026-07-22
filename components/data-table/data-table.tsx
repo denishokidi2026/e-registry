@@ -167,7 +167,7 @@ export function DataTable<TData, TValue>({
     */}
       <div
         className={cn(
-          "w-fit hidden   lg:block max-w-dvw  rounded-md",
+          "w-fit hidden bg-card p-3  lg:block max-w-dvw  rounded-md",
           "max-w-[calc(100vw-var(--actual-sidebar-width)-(--spacing(4))-8px)]",
           className,
         )}
